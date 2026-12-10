@@ -1,3 +1,16 @@
+import Header from './components/Header.jsx'
+import Profile from './components/Profile.jsx'
+import AboutMe from './components/AboutMe.jsx'
+import './styles.css'
+
 export default function App() {
-  return <h1>D4WOL</h1>
+  return (
+    <>
+      <Header nickname="D4WOL" />
+      <main className="page" id="home">
+        <Profile nickname="D4WOL" />
+        <AboutMe />
+      </main>
+    </>
+  )
 }
