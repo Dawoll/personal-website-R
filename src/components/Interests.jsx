@@ -27,6 +27,7 @@ export default function Interests() {
             Nirvana ↗
           </a>.
         </p>
+        <p className="more-info"><Link to="/music">Więcej o ulubionej muzyce ↵</Link></p>
       </div>
     </section>
   )

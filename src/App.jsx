@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route, Link } from 'react-router'
 import HomePage from './pages/HomePage.jsx'
 import CounterStrikePage from './pages/CounterStrikePage.jsx'
+import MusicPage from './pages/MusicPage.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import './styles.css'
@@ -13,6 +14,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/counter-strike" element={<CounterStrikePage />} />
+          <Route path="/music" element={<MusicPage />} />
           <Route path="*" element={<section><h1>Nie znaleziono strony</h1><Link to="/">Powrót na stronę główną</Link></section>} />
         </Routes>
       </main>
