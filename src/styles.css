@@ -144,6 +144,19 @@ footer { margin: 40px 16px 50px; text-align: center; font-weight: 700; }
 .song-search input { min-width: 0; flex: 1 1 180px; min-height: 44px; padding: 8px 12px; border: 1px solid #666; border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; }
 .song-search p { padding: 0; margin-top: 8px; }
 .concert-list { line-height: 1.7; padding-left: 32px; }
+.project-features { padding-left: 28px; line-height: 1.6; }
+.project-features > li { margin: 12px 0; }
+.project-features ul { padding-left: 20px; }
+.features-overview { display: flex; align-items: center; gap: 24px; }
+.features-overview .project-features { flex: 1; min-width: 0; }
+.character-showcase { flex: 0 1 240px; }
+.character-showcase img { image-rendering: pixelated; }
+.generator-gallery img { background: #191a1e; }
+
+@media (max-width: 700px) {
+  .features-overview { flex-direction: column; }
+  .character-showcase { flex: auto; width: 200px; }
+}
 
 @media (max-width: 700px) {
   .player-cards { grid-template-columns: 1fr; }

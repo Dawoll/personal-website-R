@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 export default function Projects() {
   return (
     <section id="projects">
@@ -16,6 +18,7 @@ export default function Projects() {
           a grafiki staram się tworzyć w programie{' '}
           <a href="https://en.wikipedia.org/wiki/Aseprite" target="_blank" rel="noopener noreferrer">Aseprite ↗</a>.
         </p>
+        <p className="more-info"><Link to="/my-game">Więcej o projekcie mojej gry ↵</Link></p>
       </div>
     </section>
   )

@@ -8,6 +8,7 @@ export default function Header({ nickname }) {
         <NavLink to="/" end>Start</NavLink>
         <NavLink to="/counter-strike">Counter-Strike</NavLink>
         <NavLink to="/music">Muzyka</NavLink>
+        <NavLink to="/my-game">Moja gra</NavLink>
         <a className="navbar-github" href="https://github.com/Dawoll" target="_blank" rel="noopener noreferrer">
           GitHub
           <img src={githubIcon} alt="" width="28" height="28" />
