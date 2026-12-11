@@ -4,8 +4,9 @@ export default function Header({ nickname }) {
   return (
     <header>
       <nav className="navbar" aria-label="Nawigacja">
-        <a className="navbar-brand" href="#home">{nickname}</a>
-        <a href="#about-me">O mnie</a>
+        <Link className="navbar-brand" to="/">{nickname}</Link>
+        <NavLink to="/" end>Start</NavLink>
+        <NavLink to="/counter-strike">Counter-Strike</NavLink>
         <a className="navbar-github" href="https://github.com/Dawoll" target="_blank" rel="noopener noreferrer">
           GitHub
           <img src={githubIcon} alt="" width="28" height="28" />
@@ -14,3 +15,4 @@ export default function Header({ nickname }) {
     </header>
   )
 }
+import { Link, NavLink } from 'react-router'

@@ -1,4 +1,10 @@
 @font-face {
+  font-family: 'CounterStrike';
+  src: url('./assets/fonts/cs_regular.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'UpHeavtt';
   src: url('./assets/fonts/upheavtt.ttf') format('truetype');
   font-display: swap;
@@ -91,6 +97,46 @@ img { max-width: 100%; height: auto; }
 .email-copy:hover { text-decoration: underline; }
 .copy-message { min-height: 1.5em; }
 footer { margin: 40px 16px 50px; text-align: center; font-weight: 700; }
+.navbar a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+.more-info { margin: 16px 0; }
+.cs-title { text-align: center; font: clamp(32px, 7vw, 64px) 'CounterStrike', sans-serif; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #666;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.button:hover, .button[aria-pressed='true'] { background: #ffffff1a; }
+.button[aria-pressed='true'] { border-color: var(--text); }
+.recordings-layout { max-width: 540px; margin: 24px auto; }
+.video-carousel { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.video-carousel video { display: block; min-width: 0; width: min(100%, 300px); max-height: 560px; aspect-ratio: 9 / 16; background: #000; border-radius: 8px; }
+.video-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0; }
+.video-caption { text-align: center; }
+.match-gallery { display: grid; gap: 16px; margin: 24px 12px; }
+.match-gallery img { display: block; width: 100%; border-radius: 8px; }
+.player-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+.player-card { min-width: 0; padding: 16px; border: 1px solid #666; border-radius: 8px; overflow-wrap: anywhere; }
+.player-card h3 { margin: 12px 0; font: 600 28px 'Oxanium', sans-serif; }
+.player-card p { color: var(--muted); line-height: 1.5; }
+.player-card .button { margin-top: 12px; }
+.player-flag { width: 40px; height: 28px; object-fit: contain; }
+.data-update { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 700px) {
+  .player-cards { grid-template-columns: 1fr; }
+  .video-carousel { gap: 4px; }
+  .video-carousel .button { padding: 4px; }
+}
 
 @media (max-width: 1060px) {
   .navbar, .page { margin: 16px; }

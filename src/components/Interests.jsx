@@ -15,6 +15,7 @@ export default function Interests() {
           </a>.
         </p>
         <p>Grałem w kilku turniejach zarówno szkolnych, jak i międzyszkolnych, publikowałem także krótkie materiały w internecie.</p>
+        <p className="more-info"><Link to="/counter-strike">Więcej o pasji do Counter-Strike ↵</Link></p>
       </div>
       <div className="information interest-music">
         <p>Muzyka rockowa to zdecydowanie mój ulubiony gatunek muzyczny.</p>
@@ -30,3 +31,4 @@ export default function Interests() {
     </section>
   )
 }
+import { Link } from 'react-router'
