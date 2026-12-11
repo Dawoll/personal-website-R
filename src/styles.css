@@ -37,7 +37,7 @@ body {
 
 a { color: var(--text); text-decoration: none; font-weight: 600; }
 a:hover { color: #acadb1; }
-a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
 img { max-width: 100%; height: auto; }
 
 .navbar, .page {
@@ -73,6 +73,24 @@ img { max-width: 100%; height: auto; }
 .white-text { color: var(--text); font-weight: 550; }
 .icon-text { display: inline-flex; align-items: center; vertical-align: middle; gap: 4px; }
 .icon-text img { width: 30px; }
+.contact-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.contact-row img { width: 50px; flex-shrink: 0; }
+.email-copy {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 550;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.email-copy:hover { text-decoration: underline; }
+.copy-message { min-height: 1.5em; }
+footer { margin: 40px 16px 50px; text-align: center; font-weight: 700; }
 
 @media (max-width: 1060px) {
   .navbar, .page { margin: 16px; }
