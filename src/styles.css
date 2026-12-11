@@ -151,6 +151,11 @@ footer { margin: 40px 16px 50px; text-align: center; font-weight: 700; }
 .features-overview .project-features { flex: 1; min-width: 0; }
 .character-showcase { flex: 0 1 240px; }
 .character-showcase img { image-rendering: pixelated; }
+.animation-showcase { margin: 24px 12px; text-align: center; }
+.character-frame { display: grid; place-items: center; width: min(100%, 300px); height: 300px; margin: auto; border: 1px solid #666; border-radius: 12px; background: #2b2c36; }
+.character-frame img { width: 240px; max-height: 280px; object-fit: contain; image-rendering: pixelated; }
+.information .animation-label { margin: 12px 0; padding: 0; color: var(--text); }
+.animation-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .generator-gallery img { background: #191a1e; }
 
 @media (max-width: 700px) {

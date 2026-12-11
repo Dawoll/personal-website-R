@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import CharacterAnimations from '../components/CharacterAnimations.jsx'
 import gameIcon from '../assets/icons/game_white_icon.svg'
 import idleAnimation from '../assets/game_gifs/game_character_idle.gif'
 import rooms50 from '../assets/photos/game_rooms_50.png'
@@ -98,6 +99,13 @@ export default function GamePage() {
                 </div>
             </section>
 
+      <section>
+        <h2 className="section-title">Animacje postaci</h2>
+        <div className="information">
+          <p>Przedstawiam kilka autorskich animacji mojej głównej postaci!</p>
+          <CharacterAnimations />
+        </div>
+      </section>
       <section>
         <h2 className="section-title">Generator pomieszczeń</h2>
         <div className="information">
