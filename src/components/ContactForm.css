@@ -1,0 +1,25 @@
+.contact-form { margin: 24px 12px; }
+.contact-form fieldset { display: flex; flex-direction: column; min-width: 0; gap: 8px; padding: 0; border: 0; }
+.contact-form legend { margin-bottom: 16px; font-size: 22px; font-weight: 600; }
+.contact-form label { margin-top: 12px; }
+.contact-form input, .contact-form select, .contact-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #777;
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form input:focus-visible, .contact-form select:focus-visible, .contact-form textarea:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+.contact-form small { color: var(--muted); line-height: 1.5; }
+.contact-form .button { align-self: flex-start; margin-top: 16px; }
+.contact-form fieldset:disabled { opacity: .7; }
+.contact-form fieldset:disabled .button { cursor: wait; }
+.information .form-status { min-height: 1.5em; margin-top: 12px; padding: 0; }

@@ -1,3 +1,4 @@
+import ImageGallery from '../components/ImageGallery.jsx'
 import { Link } from 'react-router'
 import PlayerCard from '../components/PlayerCard.jsx'
 import VideoCarousel from '../components/VideoCarousel.jsx'
@@ -33,10 +34,10 @@ export default function CounterStrikePage() {
           <p>Poniżej zamieszczam dwa zdjęcia przedstawiające mecze, w których miałem okazję zagrać z profesjonalnymi zawodnikami.</p>
           <p>Na pierwszym zdjęciu widać dwóch rosyjskich graczy — Zweiha oraz Magnojeza, którzy grali w mojej drużynie.</p>
           <p>Na drugim zdjęciu można zobaczyć legendarnego polskiego zawodnika — Snaxa, który grał w przeciwnej drużynie. To właśnie wtedy po raz pierwszy przekonałem się, jak duża jest różnica między codzienną grą a graniem przeciwko zawodnikowi na profesjonalnym poziomie.</p>
-          <div className="match-gallery">
-            <a href={zweihPhoto} target="_blank" rel="noopener noreferrer" aria-label="Otwórz zdjęcie meczu z Zweihem i Magnojezem"><img src={zweihPhoto} alt="Mecz z Zweihem i Magnojezem" loading="lazy" /></a>
-            <a href={snaxPhoto} target="_blank" rel="noopener noreferrer" aria-label="Otwórz zdjęcie meczu ze Snaxem"><img src={snaxPhoto} alt="Mecz ze Snaxem" loading="lazy" /></a>
-          </div>
+          <ImageGallery images={[
+            { src: zweihPhoto, alt: 'Mecz z Zweihem i Magnojezem' },
+            { src: snaxPhoto, alt: 'Mecz ze Snaxem' },
+          ]} />
           <p>Mecz z Zweihem oraz Magnojezem miałem okazję zagrać pod koniec kwietnia 2026 roku. Był to moment, gdy zawodnicy testowali nowo dodaną mapę — Cache.</p>
           <p>Natomiast mecz ze Snaxem miałem okazję zagrać w kwietniu 2022 roku.</p>
         </div>

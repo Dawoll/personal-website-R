@@ -1,3 +1,4 @@
+import BackToTop from './components/BackToTop.jsx'
 import { HashRouter, Routes, Route, Link } from 'react-router'
 import HomePage from './pages/HomePage.jsx'
 import CounterStrikePage from './pages/CounterStrikePage.jsx'
@@ -12,6 +13,7 @@ export default function App() {
   return (
     <HashRouter>
       <ThemeToggle />
+      <BackToTop />
       <Header nickname="D4WOL" />
       <main className="page">
         <Routes>

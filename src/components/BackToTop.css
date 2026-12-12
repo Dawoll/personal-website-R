@@ -1,0 +1,12 @@
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  background: var(--panel);
+  box-shadow: 0 4px 16px #0006;
+}
+.back-to-top:hover { background: var(--background); }
+@media (max-width: 480px) {
+  .back-to-top { right: 12px; bottom: 12px; }
+}

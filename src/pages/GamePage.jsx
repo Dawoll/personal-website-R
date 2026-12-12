@@ -1,3 +1,5 @@
+import ContactForm from '../components/ContactForm.jsx'
+import ImageGallery from '../components/ImageGallery.jsx'
 import { Link } from 'react-router'
 import CharacterAnimations from '../components/CharacterAnimations.jsx'
 import gameIcon from '../assets/icons/game_white_icon.svg'
@@ -111,10 +113,17 @@ export default function GamePage() {
         <div className="information">
           <p>Przedstawiam zachowanie generatora pomieszczeń ze względu na iteracje.</p>
           <p>Przykład dla i = 50 oraz i = 12, gdzie i oznacza liczbę pomieszczeń.</p>
-          <div className="match-gallery generator-gallery">
-            <a href={rooms50} target="_blank" rel="noopener noreferrer" aria-label="Otwórz mapę z 50 pomieszczeniami"><img src={rooms50} alt="Przykładowa mapa wygenerowana dla 50 pomieszczeń" loading="lazy" /></a>
-            <a href={rooms12} target="_blank" rel="noopener noreferrer" aria-label="Otwórz mapę z 12 pomieszczeniami"><img src={rooms12} alt="Przykładowa mapa wygenerowana dla 12 pomieszczeń" loading="lazy" /></a>
-          </div>
+          <ImageGallery className="generator-gallery" images={[
+            { src: rooms50, alt: 'Przykładowa mapa wygenerowana dla 50 pomieszczeń' },
+            { src: rooms12, alt: 'Przykładowa mapa wygenerowana dla 12 pomieszczeń' },
+          ]} />
+        </div>
+      </section>
+      <section aria-labelledby="game-contact-title">
+        <h2 className="section-title" id="game-contact-title">Kontakt w sprawie gry</h2>
+        <div className="information">
+          <p>Masz pomysł na nową funkcjonalność lub chcesz zapytać o projekt? Napisz do mnie.</p>
+          <ContactForm />
         </div>
       </section>
       <p className="more-info"><Link to="/">← Powrót na stronę główną</Link></p>
