@@ -25,7 +25,17 @@ export default function VideoCarousel({ videos }) {
       </div>
       <p className="video-caption" aria-live="polite">{selectedVideo.title} ({selectedIndex + 1}/{videos.length})</p>
       {hasError && <p role="alert">Nie udało się odtworzyć filmu. <a href={selectedVideo.src}>Otwórz nagranie</a>.</p>}
-      <div className="video-tabs" role="group" aria-label="Wybierz nagranie">
+      <div className="video-tabs" role="group" aria-label="Wybierz nagranie" onKeyDown={event => {
+        let nextIndex
+        if (event.key === 'ArrowRight') nextIndex = (selectedIndex + 1) % videos.length
+        if (event.key === 'ArrowLeft') nextIndex = (selectedIndex - 1 + videos.length) % videos.length
+        if (event.key === 'Home') nextIndex = 0
+        if (event.key === 'End') nextIndex = videos.length - 1
+        if (nextIndex === undefined) return
+        event.preventDefault()
+        selectVideo(nextIndex)
+        event.currentTarget.querySelectorAll('button')[nextIndex].focus()
+      }}>
         {videos.map((video, index) => (
           <button key={video.id} className="button" type="button" aria-label={video.title} aria-pressed={index === selectedIndex} onClick={() => selectVideo(index)}>{index + 1}</button>
         ))}

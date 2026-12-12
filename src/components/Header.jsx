@@ -13,7 +13,7 @@ export default function Header({ nickname }) {
   return (
     <header>
       <nav className="navbar" aria-label="Nawigacja" onKeyDown={event => {
-        if (event.key === 'Escape') {
+        if (event.key === 'Escape' && isMenuOpen) {
           closeMenu()
           event.currentTarget.querySelector('.menu-toggle').focus()
         }
