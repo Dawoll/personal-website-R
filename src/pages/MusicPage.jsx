@@ -6,8 +6,10 @@ import musicIcon from '../assets/icons/music_white_icon.svg'
 
 export default function MusicPage() {
   const [query, setQuery] = useState('')
+  const [artist, setArtist] = useState('')
+  const [expandAll, setExpandAll] = useState(false)
   const normalizedQuery = query.trim().toLocaleLowerCase('pl')
-  const visibleGroups = songGroups.map(group => ({
+  const visibleGroups = songGroups.filter(group => !artist || group.id === artist).map(group => ({
     ...group,
     songs: group.songs.filter(song =>
       `${group.artist} ${song}`.toLocaleLowerCase('pl').includes(normalizedQuery),
@@ -36,11 +38,23 @@ export default function MusicPage() {
             <label htmlFor="song-query">Szukaj utworu lub zespołu</label>
             <div className="song-search-controls">
               <input id="song-query" type="search" value={query} onChange={event => setQuery(event.target.value)} />
-              {query && <button className="button" type="button" onClick={() => setQuery('')}>Wyczyść</button>}
+              {(query || artist) && <button className="button" type="button" onClick={() => { setQuery(''); setArtist('') }}>Wyczyść</button>}
+            </div>
+            <div className="song-filter-controls">
+              <div className="artist-filter">
+                <label htmlFor="song-artist">Wykonawca</label>
+                <select id="song-artist" value={artist} onChange={event => setArtist(event.target.value)}>
+                  <option value="">Wszyscy wykonawcy</option>
+                  {songGroups.map(group => <option key={group.id} value={group.id}>{group.artist}</option>)}
+                </select>
+              </div>
+              <button className="button" type="button" aria-pressed={expandAll} onClick={() => setExpandAll(current => !current)} disabled={normalizedQuery.length > 0 || Boolean(artist)}>
+                {expandAll ? 'Zwiń listy utworów' : 'Rozwiń listy utworów'}
+              </button>
             </div>
             <p role="status">Liczba utworów: {songCount}</p>
           </div>
-          <SongList groups={visibleGroups} expandAll={normalizedQuery.length > 0} />
+          <SongList groups={visibleGroups} expandAll={expandAll || normalizedQuery.length > 0 || Boolean(artist)} />
           <p>Bardzo często zamiast studyjnych wersji piosenek słucham nagrań koncertowych. Szczególnie polecam te występy:</p>
           <ul className="concert-list">
             {concerts.map(concert => (

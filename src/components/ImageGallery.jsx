@@ -2,61 +2,65 @@ import { useEffect, useRef, useState } from 'react'
 import './ImageGallery.css'
 
 export default function ImageGallery({ images, className = '' }) {
-  const [selectedImage, setSelectedImage] = useState(null)
+  const [selectedIndex, setSelectedIndex] = useState(null)
   const dialogRef = useRef(null)
+  const isOpen = selectedIndex !== null
+  const selectedImage = isOpen ? images[selectedIndex] : null
 
   useEffect(() => {
-    if (!selectedImage) return
-
+    if (!isOpen) return
     const dialog = dialogRef.current
     const previousOverflow = document.body.style.overflow
     dialog.showModal()
     document.body.style.overflow = 'hidden'
-
     return () => {
       dialog.close()
       document.body.style.overflow = previousOverflow
     }
-  }, [selectedImage])
+  }, [isOpen])
 
   function closePreview() {
-    setSelectedImage(null)
+    setSelectedIndex(null)
+  }
+
+  function changeImage(direction) {
+    setSelectedIndex(current => current === null ? null : (current + direction + images.length) % images.length)
   }
 
   return (
     <>
       <div className={`match-gallery ${className}`}>
-        {images.map(image => (
-          <button
-            className="gallery-thumbnail"
-            type="button"
-            key={image.src}
-            aria-label={`Powiększ: ${image.alt}`}
-            onClick={() => setSelectedImage(image)}
-          >
-            <img src={image.src} alt={image.alt} loading="lazy" />
-          </button>
+        {images.map((image, index) => (
+          <figure className="gallery-item" key={image.src}>
+            <button className="gallery-thumbnail" type="button" aria-label={`Powiększ: ${image.alt}`} onClick={() => setSelectedIndex(index)}>
+              <img src={image.src} alt={image.alt} loading="lazy" />
+              <span className="gallery-open-label">Powiększ zdjęcie ↗</span>
+            </button>
+          </figure>
         ))}
       </div>
       <dialog
         className="image-preview"
         ref={dialogRef}
-        aria-label={selectedImage?.alt || 'Podgląd zdjęcia'}
-        onCancel={event => {
-          event.preventDefault()
-          closePreview()
-        }}
+        aria-label="Galeria zdjęć"
+        onCancel={event => { event.preventDefault(); closePreview() }}
         onClick={event => {
-          if (event.target === event.currentTarget) closePreview()
+          if (event.target !== event.currentTarget) return
+          const bounds = event.currentTarget.getBoundingClientRect()
+          if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closePreview()
+        }}
+        onKeyDown={event => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault()
+            changeImage(event.key === 'ArrowLeft' ? -1 : 1)
+          }
         }}
       >
         {selectedImage && (
-          <div className="image-preview-content">
-            <button className="button" type="button" onClick={closePreview} autoFocus>
-              Zamknij
-            </button>
+          <>
+            <button className="gallery-close" type="button" aria-label="Zamknij zdjęcie" onClick={closePreview} autoFocus>×</button>
             <img src={selectedImage.src} alt={selectedImage.alt} />
-          </div>
+          </>
         )}
       </dialog>
     </>

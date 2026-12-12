@@ -1,5 +1,5 @@
 .theme-controls { max-width: 1024px; margin: 16px auto; display: flex; justify-content: flex-end; }
-.light-theme {
+:root.light-theme {
   --text: #191a1e;
   --panel: #fff;
   --muted: #626262;
@@ -22,3 +22,7 @@
 @media (max-width: 1060px) {
   .theme-controls { margin: 16px; }
 }
+
+:root.light-theme .character-frame { background: #e5e5eb; }
+:root.light-theme .profile-picture { filter: drop-shadow(6px 6px 12px #0003); }
+:root.light-theme .profile h1 { filter: drop-shadow(2px 4px 4px #0003); }
