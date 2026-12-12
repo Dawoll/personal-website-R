@@ -1,0 +1,11 @@
+.navbar .menu-toggle { display: none; }
+.navigation-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+@media (max-width: 700px) {
+  .navbar .menu-toggle { display: inline-flex; margin-left: auto; }
+  .navbar .navbar-github { margin-left: 0; }
+  .navigation-links { display: none; order: 1; flex-basis: 100%; gap: 4px; }
+  .navigation-links.is-open { display: flex; flex-direction: column; }
+  .navigation-links a { padding: 8px; border-radius: 6px; }
+  .navigation-links a:hover { background: #ffffff1a; }
+}

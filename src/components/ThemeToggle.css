@@ -1,0 +1,24 @@
+.theme-controls { max-width: 1024px; margin: 16px auto; display: flex; justify-content: flex-end; }
+.light-theme {
+  --text: #191a1e;
+  --panel: #fff;
+  --muted: #626262;
+  --background: #e5e5eb;
+  color-scheme: light;
+}
+.light-theme body { background-image: url('../assets/backgrounds/ascii_light_background.png'); }
+.light-theme .navbar-github img,
+.light-theme .icon-text img,
+.light-theme .contact-row img,
+.light-theme .subpage-header img,
+.light-theme .player-card .button img,
+.light-theme .player-flag { filter: invert(1); }
+.light-theme a:hover { color: #555; }
+.light-theme .button:hover,
+.light-theme .button[aria-pressed='true'],
+.light-theme .navigation-links a:hover { background: #0000000d; }
+.light-theme .profile h1 { -webkit-text-stroke: 0; }
+
+@media (max-width: 1060px) {
+  .theme-controls { margin: 16px; }
+}
