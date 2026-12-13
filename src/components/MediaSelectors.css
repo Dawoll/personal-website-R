@@ -1,0 +1,30 @@
+.information .recordings-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 412px) minmax(0, 1fr); align-items: center; gap: 12px; max-width: none; width: 100%; padding: 0 12px; }
+.recording-player { min-width: 0; grid-column: 2; }
+.recordings-layout .video-tabs { grid-column: 3; width: 100%; max-width: 250px; justify-self: end; display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.video-tabs .button { justify-content: flex-start; text-align: left; font-size: 14px; }
+.video-tabs .button[aria-pressed='true'], .animation-buttons .button[aria-pressed='true'] { background: var(--text); color: var(--panel); }
+.animation-showcase { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 1fr); align-items: center; column-gap: 24px; row-gap: 12px; }
+.animation-preview { display: contents; }
+.animation-showcase .character-frame { grid-column: 2; grid-row: 1; }
+.animation-showcase .animation-label { grid-column: 2; grid-row: 2; }
+.animation-showcase .animation-buttons { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; width: 100%; max-width: 220px; display: flex; flex-direction: column; gap: 8px; }
+.animation-buttons .button { justify-content: flex-start; text-align: left; flex: none; }
+@media (max-width: 560px) {
+  .information .recordings-layout, .animation-showcase { grid-template-columns: minmax(0, 1fr); }
+  .recordings-layout .video-tabs, .animation-showcase .animation-buttons { grid-column: 2; grid-row: 1; align-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 900px) {
+  .information .recordings-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .recordings-layout .recording-player { grid-column: 1; width: min(100%, 412px); justify-self: center; }
+  .recordings-layout .video-tabs { grid-column: 1; grid-row: 2; max-width: 500px; justify-self: center; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .animation-showcase .animation-buttons { grid-column: 1; grid-row: 3; }
+}
+@media (max-width: 700px) {
+  .animation-showcase { grid-template-columns: minmax(0, 1fr); }
+  .animation-showcase .character-frame { grid-column: 1; grid-row: 1; }
+  .animation-showcase .animation-label { grid-column: 1; grid-row: 2; }
+  .animation-showcase .animation-buttons { grid-column: 1; grid-row: 3; justify-self: center; max-width: 460px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

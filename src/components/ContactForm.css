@@ -23,3 +23,9 @@
 .contact-form fieldset:disabled { opacity: .7; }
 .contact-form fieldset:disabled .button { cursor: wait; }
 .information .form-status { min-height: 1.5em; margin-top: 12px; padding: 0; }
+
+.contact-form .message-count { text-align: right; font-variant-numeric: tabular-nums; }
+.contact-form-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+@media (max-width: 480px) {
+  .contact-form-actions .button { flex: 1 1 180px; }
+}

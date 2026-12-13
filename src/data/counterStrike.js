@@ -7,8 +7,14 @@ export const players = [
   { id: 'zweih', nickname: 'Zweih', name: 'Ivan Gogin', age: '19 lat', team: 'Parivision', winnings: '≈ 1 411 895 zł', flag: russianFlag, country: 'Rosja', profile: 'https://www.hltv.org/player/23685/zweih' },
 ]
 
-export const videos = Array.from({ length: 9 }, (_, index) => ({
+const recordingTitles = [
+  'Mirage Pistol - 3K', 'Mirage Retake - 4K', 'Inferno Hold - 4K',
+  'Mirage Retake - 3K', 'Mirage Retake - 3K', 'Inferno Rotation - 4K',
+  'Mirage Hold - 3K', 'Mirage Pistol - 4K', 'Inferno Hold - 4K',
+]
+
+export const videos = recordingTitles.map((title, index) => ({
   id: `video-${index + 1}`,
-  title: `Nagranie ${index + 1}`,
+  title,
   src: `${import.meta.env.BASE_URL}assets/videos/yt_video_${index + 1}.mp4`,
 }))

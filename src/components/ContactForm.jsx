@@ -10,6 +10,7 @@ const categories = {
 
 export default function ContactForm() {
   const [category, setCategory] = useState('')
+  const [messageLength, setMessageLength] = useState(0)
   const [status, setStatus] = useState('')
   const [isSending, setIsSending] = useState(false)
 
@@ -57,7 +58,14 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="contact-form" onSubmit={sendMessage} aria-busy={isSending}>
+    <form className="contact-form" onSubmit={sendMessage} onReset={event => {
+      setCategory('')
+      setMessageLength(0)
+      setStatus('')
+      for (const field of event.currentTarget.elements) {
+        if (typeof field.setCustomValidity === 'function') field.setCustomValidity('')
+      }
+    }} aria-busy={isSending}>
       <input type="checkbox" name="botcheck" hidden tabIndex={-1} />
       <fieldset disabled={isSending}>
         <legend>Napisz do mnie</legend>
@@ -80,9 +88,13 @@ export default function ContactForm() {
         </>}
 
         <label htmlFor="contact-message">Treść wiadomości</label>
-        <textarea id="contact-message" name="message" rows={6} minLength={10} maxLength={5000} required aria-describedby="message-help" onChange={event => event.target.setCustomValidity('')} />
+        <textarea id="contact-message" name="message" rows={6} minLength={10} maxLength={5000} required aria-describedby="message-help message-count" onChange={event => { event.target.setCustomValidity(''); setMessageLength(event.target.value.length) }} />
         <small id="message-help">Wpisz od 10 do 5000 znaków.</small>
-        <button className="button" type="submit">{isSending ? 'Wysyłanie…' : 'Wyślij wiadomość'}</button>
+        <small id="message-count" className="message-count">{messageLength} / 5000 znaków</small>
+        <div className="contact-form-actions">
+          <button className="button" type="reset">Wyczyść formularz</button>
+          <button className="button" type="submit">{isSending ? 'Wysyłanie…' : 'Wyślij wiadomość'}</button>
+        </div>
       </fieldset>
       <p className="form-status" role="status">{status}</p>
     </form>
