@@ -2,7 +2,18 @@
 .recording-player { min-width: 0; grid-column: 2; }
 .recordings-layout .video-tabs { grid-column: 3; width: 100%; max-width: 250px; justify-self: end; display: flex; flex-direction: column; gap: 8px; margin: 0; }
 .video-tabs .button { justify-content: flex-start; text-align: left; font-size: 14px; }
-.video-tabs .button[aria-pressed='true'], .animation-buttons .button[aria-pressed='true'] { background: var(--text); color: var(--panel); }
+:root .video-tabs .button[aria-pressed='true'],
+:root .animation-buttons .button[aria-pressed='true'] {
+  background: #38393f;
+  color: var(--text);
+  font-weight: 750;
+  border-color: var(--text);
+}
+:root.light-theme .video-tabs .button[aria-pressed='true'],
+:root.light-theme .animation-buttons .button[aria-pressed='true'] {
+  background: #e5e5e5;
+  color: #191a1e;
+}
 .animation-showcase { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px) minmax(0, 1fr); align-items: center; column-gap: 24px; row-gap: 12px; }
 .animation-preview { display: contents; }
 .animation-showcase .character-frame { grid-column: 2; grid-row: 1; }

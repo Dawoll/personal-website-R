@@ -9,3 +9,8 @@
   .navigation-links a { padding: 8px; border-radius: 6px; }
   .navigation-links a:hover { background: #ffffff1a; }
 }
+
+.navbar-tools { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.navbar-tools .theme-controls { margin: 0; }
+.navbar-tools .button { font-size: 14px; white-space: nowrap; }
+@media (max-width: 700px) { .navbar-tools { margin-left: 0; flex-wrap: wrap; } }

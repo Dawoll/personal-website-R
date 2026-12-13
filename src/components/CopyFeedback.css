@@ -1,0 +1,2 @@
+.copy-feedback { position: fixed; z-index: 100; max-width: min(250px, calc(100vw - 24px)); transform: translateY(12px); padding: 10px 14px; border: 1px solid var(--text); border-radius: 8px; background: var(--panel); color: var(--text); box-shadow: 0 4px 16px #0004; font-size: 14px; pointer-events: none; }
+.copy-feedback-empty { position: absolute; width: 1px; height: 1px; overflow: hidden; }

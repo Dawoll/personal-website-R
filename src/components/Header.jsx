@@ -1,3 +1,6 @@
+import useAnimatedIcon from '../hooks/useAnimatedIcon.js'
+import githubAnimation from '../assets/icons/github_white_icon.gif'
+import ThemeToggle from './ThemeToggle.jsx'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import './Navigation.css'
@@ -5,6 +8,7 @@ import githubIcon from '../assets/icons/github_white_icon.svg'
 
 export default function Header({ nickname }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const github = useAnimatedIcon(githubIcon, githubAnimation)
 
   function closeMenu() {
     setIsMenuOpen(false)
@@ -28,10 +32,10 @@ export default function Header({ nickname }) {
           <NavLink to="/music" onClick={closeMenu}>Muzyka</NavLink>
           <NavLink to="/my-game" onClick={closeMenu}>Moja gra</NavLink>
         </div>
-        <a className="navbar-github" href="https://github.com/Dawoll" target="_blank" rel="noopener noreferrer">
+        <div className="navbar-tools"><a {...github.handlers} className="navbar-github" href="https://github.com/Dawoll" target="_blank" rel="noopener noreferrer">
           GitHub
-          <img src={githubIcon} alt="" width="28" height="28" />
-        </a>
+          <img src={github.src} alt="" width="28" height="28" />
+        </a><ThemeToggle /></div>
       </nav>
     </header>
   )

@@ -6,7 +6,6 @@ import CounterStrikePage from './pages/CounterStrikePage.jsx'
 import MusicPage from './pages/MusicPage.jsx'
 import GamePage from './pages/GamePage.jsx'
 import Header from './components/Header.jsx'
-import ThemeToggle from './components/ThemeToggle.jsx'
 import Footer from './components/Footer.jsx'
 import './styles.css'
 
@@ -14,7 +13,6 @@ export default function App() {
   return (
     <HashRouter>
       <PageNavigation />
-      <ThemeToggle />
       <BackToTop />
       <Header nickname="D4WOL" />
       <main className="page" id="main-content" tabIndex={-1}>
