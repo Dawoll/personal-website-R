@@ -202,7 +202,7 @@ footer { margin: 40px 16px 50px; text-align: center; font-weight: 700; }
 .skip-link:focus { transform: translateY(0); }
 #main-content:focus { outline: none; }
 
-/* Układ dopasowany do szerokości ekranu. */
+
 .page { min-width: 0; }
 .page h1, .section-title { overflow-wrap: anywhere; }
 .section-title { font-size: clamp(26px, 5vw, 35px); }

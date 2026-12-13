@@ -8,7 +8,7 @@ export function LanguageProvider({ children }) {
   })
   useEffect(() => {
     document.documentElement.lang = language
-    try { localStorage.setItem('language', language) } catch { /* Zapis jest opcjonalny. */ }
+    try { localStorage.setItem('language', language) } catch {  }
   }, [language])
   function text(pl, en) { return language === 'pl' ? pl : en }
   return <LanguageContext.Provider value={{ language, setLanguage, text }}>{children}</LanguageContext.Provider>

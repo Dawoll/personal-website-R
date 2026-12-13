@@ -24,7 +24,7 @@ export default function ThemeToggle() {
     try {
       localStorage.setItem('theme', isLight ? 'light' : 'dark')
     } catch {
-      // Motyw działa także bez dostępu do localStorage.
+
     }
   }, [isLight])
 
