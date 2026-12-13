@@ -1,7 +1,9 @@
+import { useLanguage } from '../context/LanguageContext.jsx'
 import { useEffect, useRef, useState } from 'react'
 import './ImageGallery.css'
 
 export default function ImageGallery({ images, className = '' }) {
+  const { text } = useLanguage()
   const [selectedIndex, setSelectedIndex] = useState(null)
   const dialogRef = useRef(null)
   const isOpen = selectedIndex !== null
@@ -32,7 +34,7 @@ export default function ImageGallery({ images, className = '' }) {
       <div className={`match-gallery ${className}`}>
         {images.map((image, index) => (
           <figure className="gallery-item" key={image.src}>
-            <button className="gallery-thumbnail" type="button" aria-label={`Powiększ: ${image.alt}`} onClick={() => setSelectedIndex(index)}>
+            <button className="gallery-thumbnail" type="button" aria-label={`${text("Powiększ", "Enlarge")}: ${image.alt}`} onClick={() => setSelectedIndex(index)}>
               <img src={image.src} alt={image.alt} loading="lazy" />
             </button>
           </figure>
@@ -41,7 +43,7 @@ export default function ImageGallery({ images, className = '' }) {
       <dialog
         className="image-preview"
         ref={dialogRef}
-        aria-label="Galeria zdjęć"
+        aria-label={text("Galeria zdjęć", "Image gallery")}
         onCancel={event => { event.preventDefault(); closePreview() }}
         onClick={event => {
           if (event.target !== event.currentTarget) return
@@ -57,7 +59,7 @@ export default function ImageGallery({ images, className = '' }) {
       >
         {selectedImage && (
           <>
-            <button className="gallery-close" type="button" aria-label="Zamknij zdjęcie" onClick={closePreview} autoFocus>×</button>
+            <button className="gallery-close" type="button" aria-label={text("Zamknij zdjęcie", "Close image")} onClick={closePreview} autoFocus>×</button>
             <img src={selectedImage.src} alt={selectedImage.alt} />
           </>
         )}

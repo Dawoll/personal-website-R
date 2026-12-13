@@ -1,3 +1,4 @@
+import { useLanguage } from './context/LanguageContext.jsx'
 import { LanguageProvider } from './context/LanguageContext.jsx'
 import PageNavigation from './components/PageNavigation.jsx'
 import BackToTop from './components/BackToTop.jsx'
@@ -10,6 +11,11 @@ import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import './styles.css'
 
+function NotFound() {
+  const { text } = useLanguage()
+  return <section><h1>{text('Nie znaleziono strony', 'Page not found')}</h1><Link to="/">{text('Powrót na stronę główną', 'Back to home')}</Link></section>
+}
+
 export default function App() {
   return (
     <LanguageProvider><HashRouter>
@@ -21,7 +27,7 @@ export default function App() {
           <Route path="/counter-strike" element={<CounterStrikePage />} />
           <Route path="/music" element={<MusicPage />} />
           <Route path="/my-game" element={<GamePage />} />
-          <Route path="*" element={<section><h1>Nie znaleziono strony</h1><Link to="/">Powrót na stronę główną</Link></section>} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
         <BackToTop />
       </main>

@@ -1,5 +1,8 @@
+import { useLanguage } from '../context/LanguageContext.jsx'
+
 export default function SongList({ groups, expandAll }) {
-  if (groups.length === 0) return <p role="status">Brak pasujących utworów.</p>
+  const { text } = useLanguage()
+  if (groups.length === 0) return <p role="status">{text('Brak pasujących utworów.', 'No matching songs.')}</p>
 
   return (
     <ul className="song-groups">

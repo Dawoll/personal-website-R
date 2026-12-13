@@ -19,3 +19,22 @@
 .navbar-tools .language-switch .button { min-width: 36px; min-height: 36px; padding: 4px 6px; border: 0; font-size: 13px; }
 :root .language-switch .button[aria-pressed='true'] { background: #38393f; color: var(--text); font-weight: 750; }
 :root.light-theme .language-switch .button[aria-pressed='true'] { background: #e5e5e5; color: #191a1e; }
+
+.language-toggle { gap: 6px; }
+.language-toggle img { flex-shrink: 0; object-fit: contain; }
+.language-toggle .language-flag-light { display: none; }
+:root.light-theme .language-toggle .language-flag-dark { display: none; }
+:root.light-theme .language-toggle .language-flag-light { display: block; }
+
+.navbar-tools .language-toggle {
+  width: 80px;
+  min-width: 80px;
+  max-width: 80px;
+  height: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  flex: 0 0 80px;
+  padding: 8px;
+  justify-content: center;
+  white-space: nowrap;
+}

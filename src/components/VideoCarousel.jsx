@@ -1,7 +1,9 @@
+import { useLanguage } from '../context/LanguageContext.jsx'
 import './MediaSelectors.css'
 import { useState } from 'react'
 
 export default function VideoCarousel({ videos }) {
+  const { text } = useLanguage()
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [hasError, setHasError] = useState(false)
 
@@ -10,23 +12,21 @@ export default function VideoCarousel({ videos }) {
     setHasError(false)
   }
 
-  if (videos.length === 0) return <p>Brak nagrań.</p>
+  if (videos.length === 0) return <p>{text("Brak nagrań.", "No clips available.")}</p>
 
   const selectedVideo = videos[selectedIndex]
 
   return (
     <div className="recordings-layout">
       <div className="recording-player"><div className="video-carousel">
-        <button className="button" type="button" aria-label="Poprzedni film" onClick={() => selectVideo((selectedIndex - 1 + videos.length) % videos.length)}>❮</button>
+        <button className="button" type="button" aria-label={text("Poprzedni film", "Previous video")} onClick={() => selectVideo((selectedIndex - 1 + videos.length) % videos.length)}>❮</button>
         <video key={selectedVideo.id} controls playsInline preload="metadata" aria-label={selectedVideo.title} onError={() => setHasError(true)}>
-          <source src={selectedVideo.src} type="video/mp4" />
-          Twoja przeglądarka nie obsługuje odtwarzania filmów.
-        </video>
-        <button className="button" type="button" aria-label="Następny film" onClick={() => selectVideo((selectedIndex + 1) % videos.length)}>❯</button>
+          <source src={selectedVideo.src} type="video/mp4" />{text("\n          Twoja przeglądarka nie obsługuje odtwarzania filmów.\n        ", " Your browser does not support video playback. ")}</video>
+        <button className="button" type="button" aria-label={text("Następny film", "Next video")} onClick={() => selectVideo((selectedIndex + 1) % videos.length)}>❯</button>
       </div>
-      {hasError && <p role="alert">Nie udało się odtworzyć filmu. <a href={selectedVideo.src}>Otwórz nagranie</a>.</p>}
+      {hasError && <p role="alert">{text("Nie udało się odtworzyć filmu. ", "The video could not be played. ")}<a href={selectedVideo.src}>{text("Otwórz nagranie", "Open video")}</a>.</p>}
       </div>
-      <div className="video-tabs" role="group" aria-label="Wybierz nagranie" onKeyDown={event => {
+      <div className="video-tabs" role="group" aria-label={text("Wybierz nagranie", "Choose a video")} onKeyDown={event => {
         let nextIndex
         if ((event.key === 'ArrowRight' || event.key === 'ArrowDown')) nextIndex = (selectedIndex + 1) % videos.length
         if ((event.key === 'ArrowLeft' || event.key === 'ArrowUp')) nextIndex = (selectedIndex - 1 + videos.length) % videos.length
