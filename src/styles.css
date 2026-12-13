@@ -264,3 +264,17 @@ summary { min-height: 44px; padding-block: 8px; }
   .concert-list { padding-left: 24px; }
   .contact-row img { width: 40px; height: 40px; }
 }
+
+@media (min-width: 701px) and (max-width: 900px) {
+  .player-cards > .player-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - 16px) / 2);
+    justify-self: center;
+  }
+}
+@media (max-width: 390px) {
+  .information .music-search-panel { margin-inline: 8px; padding: 12px; }
+  .contact-form { margin-inline: 8px; }
+  .page-actions { gap: 8px; }
+  .page-actions .button { width: 100%; }
+}
