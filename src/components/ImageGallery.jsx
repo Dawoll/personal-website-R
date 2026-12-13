@@ -34,7 +34,6 @@ export default function ImageGallery({ images, className = '' }) {
           <figure className="gallery-item" key={image.src}>
             <button className="gallery-thumbnail" type="button" aria-label={`Powiększ: ${image.alt}`} onClick={() => setSelectedIndex(index)}>
               <img src={image.src} alt={image.alt} loading="lazy" />
-              <span className="gallery-open-label">Powiększ zdjęcie ↗</span>
             </button>
           </figure>
         ))}

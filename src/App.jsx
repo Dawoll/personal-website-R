@@ -13,7 +13,6 @@ export default function App() {
   return (
     <HashRouter>
       <PageNavigation />
-      <BackToTop />
       <Header nickname="D4WOL" />
       <main className="page" id="main-content" tabIndex={-1}>
         <Routes>
@@ -23,6 +22,7 @@ export default function App() {
           <Route path="/my-game" element={<GamePage />} />
           <Route path="*" element={<section><h1>Nie znaleziono strony</h1><Link to="/">Powrót na stronę główną</Link></section>} />
         </Routes>
+        <BackToTop />
       </main>
       <Footer name="Dawid Głowacki" />
     </HashRouter>

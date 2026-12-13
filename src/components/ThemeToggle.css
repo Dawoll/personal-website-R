@@ -11,8 +11,7 @@
 .light-theme .icon-text img,
 .light-theme .contact-row img,
 .light-theme .subpage-header img,
-.light-theme .player-card .button img,
-.light-theme .player-flag { filter: invert(1); }
+.light-theme .player-card .button img { filter: invert(1); }
 .light-theme a:hover { color: #555; }
 .light-theme .button:hover,
 .light-theme .button[aria-pressed='true'],
@@ -29,3 +28,5 @@
 .navbar-tools .theme-toggle { width: 44px; height: 44px; padding: 10px; }
 .theme-toggle img { display: block; width: 24px; height: 24px; object-fit: contain; }
 :root.light-theme .theme-toggle img { filter: invert(1); }
+
+:root.light-theme .player-flag { filter: none; }

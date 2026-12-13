@@ -1,6 +1,6 @@
 import ContactForm from '../components/ContactForm.jsx'
 import ImageGallery from '../components/ImageGallery.jsx'
-import { Link } from 'react-router'
+
 import CharacterAnimations from '../components/CharacterAnimations.jsx'
 import gameIcon from '../assets/icons/game_white_icon.svg'
 import idleAnimation from '../assets/game_gifs/game_character_idle.gif'
@@ -126,7 +126,6 @@ export default function GamePage() {
           <ContactForm />
         </div>
       </section>
-      <p className="more-info"><Link to="/">← Powrót na stronę główną</Link></p>
     </>
   )
 }

@@ -1,5 +1,5 @@
 import ImageGallery from '../components/ImageGallery.jsx'
-import { Link } from 'react-router'
+
 import PlayerCard from '../components/PlayerCard.jsx'
 import VideoCarousel from '../components/VideoCarousel.jsx'
 import { players, videos } from '../data/counterStrike.js'
@@ -44,7 +44,6 @@ export default function CounterStrikePage() {
         <div className="player-cards">{players.map(player => <PlayerCard key={player.id} player={player} />)}</div>
         <p className="data-update">Dane zaktualizowano: 11.2026</p>
       </section>
-      <p className="more-info"><Link to="/">← Powrót na stronę główną</Link></p>
     </>
   )
 }

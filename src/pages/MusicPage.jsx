@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+
 import SongList from '../components/SongList.jsx'
 import { songGroups, concerts } from '../data/music.js'
 import musicIcon from '../assets/icons/music_white_icon.svg'
@@ -64,7 +64,6 @@ export default function MusicPage() {
           <p>Bardzo lubię również fan-made album <a href="https://www.youtube.com/watch?v=ew23e-hwMvo" target="_blank" rel="noopener noreferrer">Dire ↗</a>, inspirowany twórczością <span className="white-text">Nirvany</span> oraz solowymi nagraniami <span className="white-text">Kurta Cobaina</span>.</p>
         </div>
       </section>
-      <p className="more-info"><Link to="/">← Powrót na stronę główną</Link></p>
     </>
   )
 }
