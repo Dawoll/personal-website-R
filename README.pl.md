@@ -1,60 +1,105 @@
-# Dawid Głowacki — Strona osobista
+# Dawid Głowacki - Strona osobista
 
-Otwórz **Projekt** na **GitHub Pages**: [personal-website-R](https://dawoll.github.io/personal-website-R/) <br>
-Otwórz **repozytorium** na **GitHubie**: [personal-website-R](https://github.com/Dawoll/personal-website-R) <br>
-Open **English ReadMe** [EN README](README.md)
+Otwórz **stronę**: [GitHub Pages](https://dawoll.github.io/personal-website-R/) <br>
+Otwórz **kod projektu**: [repozytorium GitHub](https://github.com/Dawoll/personal-website-R) <br>
+Open **English README**: [EN README](README.md)
 
 
-**Krótki Opis Projektu** <br>
-Responsywna strona osobista stworzona w ramach projektu zaliczeniowego podczas **III** roku studiów na przedmiot **Aplikacje Internetowe**. <br>
-Strona prezentuje **moje zainteresowania** oraz **projekt gry komputerowej**. Rozwija poprzednią stronę, wykorzystując **React**, **JSX**, komponenty, **props** i **useState**. <br>
-Strona jest dostępna po **polsku** i **angielsku**, w **jasnym** i **ciemnym** motywie.
+**O projekcie** <br>
+To moja strona osobista na przedmiot **Aplikacje Internetowe**, przygotowana na **III** roku studiów. <br>
+Przedstawia **moje zainteresowania**, **ulubioną muzykę**, **klipy z Counter-Strike** i **projekt mojej gry**. <br>
+Rozwinąłem poprzednią stronę, używając **Reacta**. Kod wykorzystuje **komponenty**, **props**, **useState** i **zdarzenia React**. <br>
+Strona działa po **polsku** i **angielsku** oraz ma **jasny** i **ciemny** motyw.
 
 ## 🛠️ Technologie
 
-- **React i JSX** — komponenty, props, stan i obsługa zdarzeń.
-- **JavaScript** — interakcje i zapamiętywanie ustawień.
-- **HTML5** — semantyczna struktura strony i formularze.
-- **CSS3** — wygląd, responsywność oraz przejścia.
-- **React Router** — nawigacja przez **HashRouter**.
-- **Node.js i npm** — zależności projektu i skrypty.
-- **Vite** — uruchamianie lokalne i budowanie produkcyjne.
-- **Git i GitHub** — kontrola wersji i repozytorium kodu.
-- **GitHub Actions** — automatyczne budowanie i publikacja po pushu na **main**.
-- **GitHub Pages** — hosting statycznej strony.
-- **Web3Forms** — zewnętrzna usługa przekazująca zgłoszenia z formularza na skonfigurowany adres e-mail.
+- **React i JSX** - budowanie strony z komponentów.
+- **JavaScript** - obsługa przycisków, filtrów i innych funkcji.
+- **HTML5 i CSS3** - układ treści i wygląd na różnych ekranach.
+- **Node.js i npm** - instalacja pakietów i uruchamianie projektu.
+- **Vite** - uruchamianie lokalne i budowanie gotowej strony.
+- **Git i GitHub** - przechowywanie kodu i historii zmian.
+- **GitHub Actions** - budowanie i publikacja po pushu na **main**.
+- **GitHub Pages** - udostępnianie strony w internecie.
+- **Web3Forms** - przesyłanie wiadomości z formularza na mój adres e-mail.
 
 ## 📌 Uruchomienie lokalne
 
-1. Pobierz repozytorium jako **ZIP** i rozpakuj lub sklonuj przez **Git**.
-2. Otwórz folder zawierający **`package.json`** w **Visual Studio Code**.
-3. Zainstaluj **Node.js 22.12 lub nowszy z gałęzi Node 22**, a następnie uruchom:
+Najpierw zainstaluj **Node.js 22.12 lub nowszy z serii Node 22**. Razem z nim instalowany jest **npm**.
 
-```sh
-npm ci
-npm run dev
+1. **Pobierz projekt.** Sklonuj repozytorium:
+
+   ```sh
+   git clone https://github.com/Dawoll/personal-website-R.git
+   cd personal-website-R
+   ```
+
+   Możesz też wybrać na GitHubie **Code → Download ZIP** i rozpakować plik.
+
+2. **Otwórz folder projektu w Visual Studio Code.** Wybierz folder zawierający **`package.json`** i otwórz **Terminal → New Terminal**.
+
+3. **Zainstaluj pakiety:**
+
+   ```sh
+   npm install
+   ```
+
+   Polecenie pobierze potrzebne pakiety, w tym React i Vite, do folderu **`node_modules`**.
+
+4. **Uruchom lokalny serwer:**
+
+   ```sh
+   npm run dev
+   ```
+
+   Otwórz adres podany w terminalu, zwykle **http://localhost:5173/personal-website-R/**. Podczas korzystania ze strony zostaw terminal otwarty. Aby zatrzymać serwer, naciśnij **Ctrl+C**.
+
+5. **Zbuduj gotową wersję strony (opcjonalnie):**
+
+   ```sh
+   npm run build
+   ```
+
+   Pliki pojawią się w folderze **`dist`**. Aby sprawdzić tę wersję, uruchom:
+
+   ```sh
+   npm run preview
+   ```
+
+**Windows PowerShell:** jeśli polecenie `npm` jest blokowane, użyj **`npm.cmd`**:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
 ```
 
-Otwórz adres podany przez **Vite**. Projekt korzysta ze ścieżki bazowej **`/personal-website-R/`**. <br>
-W **Windows PowerShell** użyj **`npm.cmd`** zamiast **`npm`**, jeśli wykonywanie skryptów jest blokowane.
-
-Aby zbudować i sprawdzić wersję produkcyjną:
-
-```sh
-npm run build
-npm run preview
-```
-
-Build powstaje w **`dist`**. ZIP do oddania powinien pomijać **`node_modules`**, **`dist`** i **`.git`**.
+GitHub Actions używa **`npm ci`**, aby przed budowaniem zainstalować dokładne wersje pakietów zapisane w **`package-lock.json`**.
 
 ## 📖 Dokumentacja
 
-Aby poznać główne **funkcjonalności** i **zastosowane rozwiązania**, [przeczytaj dokumentację](docs/documentation.pl.md) <br>
-Zapoznaj się z **licencjami** użytych materiałów: [zasoby i licencje](docs/credits.pl.md)
+Przeczytaj o **funkcjach** i **kodzie**: [polska dokumentacja](docs/documentation.pl.md) <br>
+Przeczytaj o **zasobach i licencjach**: [credits](docs/credits.pl.md)
 
-Projekt zawiera **17 komponentów interfejsu** oraz **20 wywołań useState w 10 modułach**. <br>
-Nowe funkcje to m.in. **wyszukiwanie i filtrowanie utworów**, **rozwijanie i zwijanie list**, **ręczny wybór animacji** oraz **licznik znaków i czyszczenie formularza**. <br>
-Zachowane funkcje obejmują **zmianę motywu i języka**, **kopiowanie e-maila**, **powiększanie zdjęć**, **wybór filmów**, **przewijanie** i **formularz kontaktowy**.
+**Dodatkowe funkcjonalności wykorzystujące useState:**
+
+- **Wyszukiwanie utworów i filtrowanie według wykonawcy.**
+- **Rozwijanie i zwijanie wszystkich list utworów.**
+- **Wybór animacji postaci z listy.**
+- **Liczenie znaków wiadomości i czyszczenie formularza.**
+
+**Funkcjonalności zachowane z poprzedniej strony:**
+
+- **Zmiana jasnego i ciemnego motywu.**
+- **Przełączanie języka polskiego i angielskiego.**
+- **Animowane ikony.**
+- **Kopiowanie adresu e-mail.**
+- **Powiększanie zdjęć.**
+- **Wybór filmu i automatyczne odtwarzanie kolejnego klipu.**
+- **Płynny powrót na górę strony.**
+- **Otwieranie i zamykanie menu mobilnego.**
+- **Wysyłanie wiadomości przez formularz.**
+
+Kod zawiera **17 komponentów interfejsu** i **20 wywołań useState w 10 modułach**. Ich działanie jest opisane w dokumentacji.
 
 ## 👤 Autor
 

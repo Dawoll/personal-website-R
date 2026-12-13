@@ -4,130 +4,130 @@
 
 ## 📁 Project structure
 
-- **`index.html`** — Vite entry document and default metadata
+- **`index.html`** — Main HTML file for Vite, with the default page information
 - **`src/main.jsx`** — React root
-- **`src/App.jsx`** — Shared page layout, routes and language provider
+- **`src/App.jsx`** — Common page layout, page addresses and language settings
 - **`src/pages`** — Home, Counter-Strike, Music and My game pages
-- **`src/components`** — Reusable interface components and their styles
-- **`src/context/LanguageContext.jsx`** — Shared language preference
-- **`src/hooks/useAnimatedIcon.js`** — Reusable hover and focus animation state
+- **`src/components`** — Interface components used in different places and their styles
+- **`src/context/LanguageContext.jsx`** — Language setting used across the website
+- **`src/hooks/useAnimatedIcon.js`** — State for icon animations when using the mouse or keyboard
 - **`src/data`** — Player data, clip titles, songs, concerts and animations
 - **`src/utils/contactValidation.js`** — Contact form validation rules
 - **`src/assets`** — Photos, icons, fonts and animated GIFs
-- **`public/assets/videos`** — Video files copied into the production build
+- **`public/assets/videos`** — Video files copied to the final website
 - **`src/styles.css`** — Shared styles, layout and media queries
-- **`.github/workflows/deploy.yml`** — Automatic build and Pages deployment
-- **`docs`** — Documentation and asset information in both languages
+- **`.github/workflows/deploy.yml`** — Automatic building and publishing on Pages
+- **`docs`** — Documentation and information about the files used, in both languages
 
 ## ⚙️ Main features
 
 ### React components and props
 
-There are **17 components in `src/components`**, plus the page components and shared language provider. The page is not implemented as a single component.
+There are **17 components in `src/components`**. There are also separate page components and a component that shares the language setting. The website is split into components instead of being placed in one component.
 
-Examples of data passed through props:
+Examples of data sent to components through props:
 
 - **`Header`, `Profile`** — `nickname` — Display the profile name
 - **`Footer`** — `name` — Display the author's name
 - **`Contact`** — `email` — Display and copy the address
-- **`VideoCarousel`** — `videos` — Render the player and clip selection
-- **`ImageGallery`** — `images`, `className` — Reuse the gallery for matches and game maps
+- **`VideoCarousel`** — `videos` — Show the video player and the list of clips
+- **`ImageGallery`** — `images`, `className` — Use the same gallery component for matches and game maps
 - **`PlayerCard`** — `player` — Display a player's information
 - **`SongList`** — `groups`, `expandAll` — Display filtered songs and expand lists
 
-Interactions use React handlers such as `onClick`, `onChange`, `onSubmit`, `onKeyDown`, `onMouseEnter`, `onFocus` and `onBlur`.
+The website responds to actions through React events such as `onClick`, `onChange`, `onSubmit`, `onKeyDown`, `onMouseEnter`, `onFocus` and `onBlur`.
 
 ### useState: 20 calls in 10 modules
 
-This count describes calls in source code, not the number of component instances or individual features. Several state values can support one feature.
+This is the number of times `useState` appears as a call in the code. It is not the number of features or the number of times a component is shown. One feature can use several state values.
 
-- **`Header.jsx`** — 1 — Mobile menu visibility
-- **`ThemeToggle.jsx`** — 2 — Selected theme and GIF replay version
+- **`Header.jsx`** — 1 — Whether the mobile menu is open
+- **`ThemeToggle.jsx`** — 2 — The chosen theme and a number used to restart the GIF
 - **`LanguageContext.jsx`** — 1 — Polish/English selection
-- **`Contact.jsx`** — 2 — Copy result and feedback position
-- **`ImageGallery.jsx`** — 1 — Index of the enlarged image
-- **`VideoCarousel.jsx`** — 2 — Selected clip and playback error
+- **`Contact.jsx`** — 2 — The copy message and its position
+- **`ImageGallery.jsx`** — 1 — The number of the image opened in the preview
+- **`VideoCarousel.jsx`** — 2 — The chosen clip and any error while playing it
 - **`CharacterAnimations.jsx`** — 1 — Selected animation
-- **`ContactForm.jsx`** — 4 — Category, character count, status and sending state
-- **`MusicPage.jsx`** — 3 — Search text, artist filter and expand/collapse selection
-- **`useAnimatedIcon.js`** — 3 — Hover, keyboard focus and GIF replay version
+- **`ContactForm.jsx`** — 4 — The category, character count, message status and whether it is being sent
+- **`MusicPage.jsx`** — 3 — The search text, artist filter and whether all lists are open
+- **`useAnimatedIcon.js`** — 3 — Whether the pointer is over the icon, whether it has keyboard focus and a number used to restart the GIF
 - **Total** — **20** — **10 interactive areas/modules**
 
-`useEffect` updates document language, title, description and theme; saves preferences; registers and cleans up listeners; and cancels pending requests. `useRef` retains references to media, dialogs, animation frames and requests without introducing unnecessary state updates.
+`useEffect` changes the page language, title, description and theme. It also saves settings, adds and removes event listeners, and cancels requests that are still running. `useRef` keeps references to media, dialogs, animation frames and requests. Updating a ref does not cause the component to render again.
 
 ### Preserved and added features
 
-Preserved interactions include light/dark themes, language selection, animated icons, email copying, enlarged photos, video selection and progression, a mobile menu, smooth scrolling and the contact form.
+Features kept from the previous website include light and dark themes, language switching, animated icons, email copying, larger image previews, choosing videos and playing the next clip, a mobile menu, smooth scrolling and the contact form.
 
 Added features include:
 
 - Song search by title or artist and a separate artist filter, using `useState`.
-- Result counting, clearing filters and expanding/collapsing all song groups.
-- Manual selection of a character animation instead of only automatic cycling.
+- Counting results, clearing filters and opening or closing all song lists.
+- Choosing a character animation from a list instead of only watching an automatic sequence.
 - A message character counter and a form reset button.
-- React Router navigation without full document reloads.
-- A skip-to-content link and focus handling after navigation and closing the gallery.
+- Moving between pages with React Router without reloading the whole website.
+- A link that skips the menu and moves to the main content, plus keyboard focus moved to the right place after changing pages or closing the gallery.
 
-Player data and separate PLN/USD amounts are stored manually. They are not fetched from HLTV and are not converted using a live exchange rate.
+Player information and the PLN/USD amounts are entered by hand. The website does not download them from HLTV or calculate them using a current exchange rate.
 
 ### Routing and languages
 
-HashRouter handles `/`, `/counter-strike`, `/music` and `/my-game` after the `#` in the URL. It avoids requiring server rewrite rules on GitHub Pages.
+HashRouter uses `/`, `/counter-strike`, `/music` and `/my-game` after the `#` in the address. This allows the pages to work on GitHub Pages without extra server rules.
 
-Both languages use the same React components. `text(pl, en)` chooses the displayed wording; `localStorage` stores the language and theme. Components update when language changes, including form labels, validation messages, image descriptions, animation labels and player prize currencies.
+Both languages use the same React components. `text(pl, en)` chooses the text to show. `localStorage` saves the language and theme. Changing the language also changes form labels, validation messages, image descriptions, animation names and the currency used for player prizes.
 
 ### Contact form
 
-`ContactForm` sends JSON to Web3Forms. Name and email are optional; category and a message are required. The message needs at least 10 characters after trimming spaces. The Other category requires a custom subject of at least 3 trimmed characters. The maximum message length is 5,000 characters.
+`ContactForm` sends the form data to Web3Forms as JSON. The user can leave the name and email empty, but must choose a category and write a message. The message must have at least 10 characters, without counting spaces at the beginning and end. For the Other category, the user must enter a subject with at least 3 characters, again without counting these spaces. A message can have up to 5,000 characters.
 
-The form uses browser validation and `validateContactMessage`. It includes a hidden bot-check field, prevents concurrent sends and limits requests to 20 seconds. Leaving the page aborts a pending request. Success clears the form; failure preserves its contents. Status messages are translated when the language changes.
+The browser and `validateContactMessage` check the form. A hidden bot-check field helps detect bots. The form cannot send several messages at the same time. A request can take up to 20 seconds. Leaving the page stops a request that is still running. After a successful send, the form is cleared. If sending fails, the text stays in the form. Status messages change with the selected language.
 
-Delivery to the configured mailbox must be verified with a real submission. Local validation tests do not establish email delivery.
+To check that messages reach the chosen email address, send a real test message. Local form tests alone do not prove that the email arrives.
 
 ## 🔧 Technical choices
 
 ### HTML, JSX and CSS
 
-The site uses semantic `header`, `nav`, `main`, `section`, `article` and `footer` elements, heading levels, labels, descriptive image text, visible keyboard focus and ARIA state attributes. Decorative icons use empty alt text. The gallery is a native modal dialog with focus restoration.
+The site uses `header`, `nav`, `main`, `section`, `article` and `footer` to describe the parts of each page. It also uses heading levels, form labels, image descriptions, visible keyboard focus and ARIA attributes that describe the current state. Decorative icons have empty alt text. The gallery opens in a native modal dialog. After it closes, keyboard focus returns to the image button.
 
-CSS variables control theme colours. Grid and Flexbox handle media, cards and navigation. The media controls use a side list on desktop and a layout below the preview on smaller screens. At widths of 800 px or less, the navbar uses an explicit mobile grid and collapsible links. Animation controls move below the preview at 700 px; video controls move below at 900 px. Form inputs and action buttons fit smaller viewports.
+CSS variables set the theme colours. Grid and Flexbox arrange media, cards and navigation. On desktop, the media buttons are beside the preview. On smaller screens, they move below it. At 800 px or less, the navbar uses a mobile grid and a menu that opens and closes. Animation buttons move below the preview at 700 px, and video buttons move below it at 900 px. Form fields and buttons also fit smaller screens.
 
 ## 📱 Responsive layout
 
 ### Required browser checks
 
-Use the browser's responsive mode at **1366 × 900**, **390 × 844** and **375 × 812** CSS pixels, with 100% page zoom. Visit every page in both languages and both themes.
+Use the browser's responsive mode with sizes of **1366 × 900**, **390 × 844** and **375 × 812** CSS pixels. Keep page zoom at 100%. Check every page in both languages and both themes.
 
-- **Horizontal scrolling** — No page content extends beyond the viewport
-- **Navbar** — Controls fit; mobile links open, navigate and close correctly
-- **Text and cards** — Readable text, wrapped long labels and no overlapping content
-- **Media** — Preview remains visible; selection buttons stay usable
-- **Gallery** — Fixed tilted stack, enlarged image contained in viewport, Escape closes it
-- **Form** — Fields fit; hints do not cover the entered text; invalid submissions are blocked
-- **Music** — Query and artist filters combine; empty results are explained
-- **Page controls** — Home navigates correctly; back-to-top visibly scrolls
+- **Horizontal scrolling** — The content does not go outside the screen
+- **Navbar** — Buttons fit, and the mobile menu opens, changes pages and closes correctly
+- **Text and cards** — Text is easy to read, long labels wrap and elements do not cover each other
+- **Media** — The preview is visible and the selection buttons work
+- **Gallery** — Tilted images keep the same order, the larger image fits the screen and Escape closes it
+- **Form** — Fields fit, hints do not cover the message and the form blocks invalid data
+- **Music** — Search and artist filters work together, and a message appears when nothing matches
+- **Page controls** — Home opens the main page and the top button scrolls up with an animation
 
 ### Verification status
 
-- Production build: passed locally.
-- Server-side rendering of Music, Counter-Strike and My game in both languages: passed.
-- Contact validation: eight tested cases passed.
-- All nine local video URLs: returned HTTP 200 with `video/mp4`.
-- GitHub Actions build and deployment: reported successful by the repository owner; the published link works.
-- The full visual matrix at the required widths and delivery of an actual email still need manual confirmation. These have not been marked as passed based only on code inspection.
+- Final build: completed successfully on the local computer.
+- Rendering Music, Counter-Strike and My game on the server in both languages: passed.
+- Contact form checks: all eight tested cases passed.
+- All nine local video addresses: returned HTTP 200 with the type `video/mp4`.
+- GitHub Actions build and publishing: the repository owner confirmed that both worked, and the website link opens correctly.
+- All pages still need to be checked by hand at the required widths. A real email also needs to be sent and received. These checks are not marked as passed just because the code was reviewed.
 
 ### GitHub Actions workflow
 
-- **`on.push.branches: [main]`** — Start on pushes to main
-- **`workflow_dispatch`** — Allow a manual run
-- **`build`** — Check out code, set up Node 22, run `npm ci` and `npm run build`, upload `dist`
-- **`needs: build`** — Wait for a successful build before deployment
-- **`pages: write`** — Allow publication to Pages
-- **`id-token: write`** — Allow the deployment identity token
-- **`environment: github-pages`** — Associate the deployment with Pages and expose its URL
-- **`concurrency`** — Avoid simultaneous Pages deployments
+- **`on.push.branches: [main]`** — Run after a push to main
+- **`workflow_dispatch`** — Allow the user to start it by hand
+- **`build`** — Download the code, prepare Node 22, run `npm ci` and `npm run build`, then upload `dist`
+- **`needs: build`** — Wait until the build works before publishing
+- **`pages: write`** — Allow publishing to Pages
+- **`id-token: write`** — Allow a token that identifies the publishing job
+- **`environment: github-pages`** — Connect the publishing job to Pages and show the website address
+- **`concurrency`** — Stop several Pages publishing jobs from running at the same time
 
-Vite's `base` is `/personal-website-R/`, matching the repository name. Public videos use `import.meta.env.BASE_URL` so their URLs work locally and on Pages.
+Vite's `base` is `/personal-website-R/`, the same as the repository name. Public videos use `import.meta.env.BASE_URL` so their addresses work both locally and on Pages.
 
 ## 📜 Assets and licenses
 

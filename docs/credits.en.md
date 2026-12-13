@@ -4,29 +4,29 @@
 
 ## 📝 Fonts
 
-Original license files and source information are included with the fonts:
+The font folders include the original license files and information about where the fonts came from:
 
 - [Inter — license](../src/assets/fonts/licenses/Inter-LICENSE.txt)
 - [Oxanium — SIL Open Font License](../src/assets/fonts/licenses/Oxanium-OFL.txt)
 - [Upheaval — author's readme](../src/assets/fonts/licenses/Upheaval-readme.txt)
 - [Counter-Strike — source and verification status](../src/assets/fonts/licenses/Counter-Strike-NOTICE.txt)
 
-The Counter-Strike notice records the font's source and licensing verification status; inclusion in the project is not a claim that its license has been independently verified.
+The Counter-Strike notice explains where the font came from and what is known about its license. Using the font in this project does not mean that its license has been checked independently.
 
 ## 🎨 Original material
 
-The Counter-Strike recordings and match screenshots are my own captures. Some screenshots have been resized or processed and may show processing artifacts. Match images are in `src/assets/photos`; recordings are in `public/assets/videos`.
+I recorded the Counter-Strike videos and took the match screenshots myself. Some screenshots were resized or edited, so they may have visible marks from these changes. Match images are in `src/assets/photos`, and videos are in `public/assets/videos`.
 
-Character graphics and animations are my own work, created in Aseprite and exported as transparent GIFs. The room screenshots show my own game project.
+I made the character graphics and animations in Aseprite and saved them as GIFs with transparent backgrounds. The room screenshots show my own game project.
 
-The previous project's icons, photos, backgrounds and fonts are reused in `src/assets`. Language flags have light and dark outline variants. Game names, team names and service marks remain associated with their respective owners; this website does not claim affiliation with them.
+The icons, photos, backgrounds and fonts from the previous project are used again in `src/assets`. The language flags have versions with light and dark outlines. Game names, team names and service logos belong to their owners. This website does not claim to be connected with those owners.
 
 ## 🌐 External services
 
-- **GitHub Pages** hosts the website; **GitHub Actions** builds and deploys it.
-- **Web3Forms** receives submitted form data and forwards it to the configured mailbox.
-- Links lead to **HLTV**, **YouTube**, **Steam**, **Spotify**, the university and other referenced websites.
-- Player details and prize amounts are entered manually. They are not retrieved automatically from HLTV. PLN and USD values are stored separately and do not use a live exchange rate.
+- **GitHub Pages** hosts the website. **GitHub Actions** builds and publishes it.
+- **Web3Forms** receives messages from the form and sends them to the chosen email address.
+- The website has links to **HLTV**, **YouTube**, **Steam**, **Spotify**, the university and other sites mentioned on the pages.
+- Player details and prize amounts are entered by hand. The website does not download them from HLTV. PLN and USD amounts are saved separately and are not calculated using a current exchange rate.
 
 ## 👤 Author
 
