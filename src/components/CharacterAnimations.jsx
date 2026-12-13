@@ -13,7 +13,7 @@ export default function CharacterAnimations() {
   return (
     <div className="animation-showcase">
       <div className="animation-preview"><div className="character-frame">
-        <img src={selectedAnimation.src} alt={`Postać gracza — ${selectedAnimation.label.toLowerCase()}`} />
+        <img src={selectedAnimation.src} alt={`${text("Postać gracza", "Player character")} - ${selectedLabel.toLowerCase()}`} />
       </div>
       <p className="animation-label" aria-live="polite">{selectedLabel}</p>
       </div>

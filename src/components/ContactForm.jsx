@@ -1,3 +1,4 @@
+import { validateContactMessage } from '../utils/contactValidation.js'
 import { useLanguage } from '../context/LanguageContext.jsx'
 import { useEffect, useRef, useState } from 'react'
 import './ContactForm.css'
@@ -12,6 +13,12 @@ const polishCategories = {
 export default function ContactForm() {
   const { text, language } = useLanguage()
   const formRef = useRef(null)
+  const requestRef = useRef(null)
+
+  useEffect(() => () => {
+    requestRef.current?.abort()
+    requestRef.current = null
+  }, [])
   const categories = {
     feature: text(polishCategories.feature, 'Feature suggestion'),
     bug: text(polishCategories.bug, 'Bug report'),
@@ -37,15 +44,19 @@ export default function ContactForm() {
 
   async function sendMessage(event) {
     event.preventDefault()
-    if (isSending) return
+    if (isSending || requestRef.current) return
     const form = event.currentTarget
     const fields = form.elements
-    fields.message.setCustomValidity(fields.message.value.trim().length < 10
-      ? text("Wpisz co najmniej 10 znaków, nie licząc spacji na początku i końcu.", "Enter at least 10 characters, excluding leading and trailing spaces.") : '')
-    if (category === 'other') {
-      fields.customSubject.setCustomValidity(fields.customSubject.value.trim().length < 3
-        ? text("Wpisz temat zawierający co najmniej 3 znaki.", "Enter a subject with at least 3 characters.") : '')
+    fields.message.setCustomValidity('')
+    fields.customSubject?.setCustomValidity('')
+    fields.category.setCustomValidity('')
+    const invalid = validateContactMessage({ category, subject: fields.customSubject?.value, message: fields.message.value })
+    const validationMessages = {
+      required: text('Wybierz kategorię.', 'Choose a category.'),
+      shortSubject: text('Wpisz temat zawierający co najmniej 3 znaki.', 'Enter a subject with at least 3 characters.'),
+      shortMessage: text('Wpisz co najmniej 10 znaków, nie licząc spacji na początku i końcu.', 'Enter at least 10 characters, excluding leading and trailing spaces.'),
     }
+    if (invalid) fields[invalid.field].setCustomValidity(validationMessages[invalid.error])
     if (!form.reportValidity() || fields.botcheck.checked) return
 
     const data = {
@@ -57,6 +68,8 @@ export default function ContactForm() {
     }
     if (fields.email.value.trim()) data.email = fields.email.value.trim()
 
+    const controller = new AbortController()
+    requestRef.current = controller
     setIsSending(true)
     setStatus('sending')
     try {
@@ -64,17 +77,21 @@ export default function ContactForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
-        signal: AbortSignal.timeout(20000),
+        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]),
       })
       const result = await response.json()
+      if (controller.signal.aborted) return
       if (!response.ok || !result.success) throw new Error('Send failed')
       form.reset()
       setCategory('')
       setStatus('success')
     } catch {
-      setStatus('error')
+      if (!controller.signal.aborted) setStatus('error')
     } finally {
-      setIsSending(false)
+      if (requestRef.current === controller) {
+        requestRef.current = null
+        setIsSending(false)
+      }
     }
   }
 
@@ -103,7 +120,7 @@ export default function ContactForm() {
         <small id="email-help">{text("Podaj e-mail, jeśli oczekujesz odpowiedzi.", "Include your email if you would like a reply.")}</small>
 
         <label htmlFor="contact-category">{text("Czego dotyczy wiadomość?", "What is your message about?")}</label>
-        <select id="contact-category" name="category" value={category} onChange={event => setCategory(event.target.value)} required>
+        <select id="contact-category" name="category" value={category} onChange={event => { event.target.setCustomValidity(''); setCategory(event.target.value) }} required>
           <option value="">{text("Wybierz kategorię", "Choose a category")}</option>
           {Object.entries(categories).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
         </select>
@@ -118,7 +135,7 @@ export default function ContactForm() {
         <textarea id="contact-message" name="message" rows={6} minLength={10} maxLength={5000} required aria-describedby="message-help message-count" onChange={event => { event.target.setCustomValidity(''); setMessageLength(event.target.value.length) }} />
         <div className="message-field-hints">
         <small id="message-help">{text("Min. 10 znaków", "Min. 10 characters")}</small>
-        <small id="message-count" className="message-count">{messageLength} / 5000</small>
+        <small id="message-count" className="message-count">{messageLength.toLocaleString(language === 'pl' ? 'pl-PL' : 'en-US')} / {Number(5000).toLocaleString(language === 'pl' ? 'pl-PL' : 'en-US')}</small>
         </div>
         </div>
         <div className="contact-form-actions">

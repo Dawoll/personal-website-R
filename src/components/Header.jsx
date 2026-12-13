@@ -3,15 +3,18 @@ import { useLanguage } from '../context/LanguageContext.jsx'
 import useAnimatedIcon from '../hooks/useAnimatedIcon.js'
 import githubAnimation from '../assets/icons/github_white_icon.gif'
 import ThemeToggle from './ThemeToggle.jsx'
-import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router'
 import './Navigation.css'
 import githubIcon from '../assets/icons/github_white_icon.svg'
 
 export default function Header({ nickname }) {
   const { text } = useLanguage()
+  const { pathname } = useLocation()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const github = useAnimatedIcon(githubIcon, githubAnimation)
+
+  useEffect(() => { setIsMenuOpen(false) }, [pathname])
 
   function closeMenu() {
     setIsMenuOpen(false)
@@ -26,7 +29,7 @@ export default function Header({ nickname }) {
         }
       }}>
         <Link className="navbar-brand" to="/" onClick={closeMenu}>{nickname}</Link>
-        <button className="button menu-toggle" type="button" aria-expanded={isMenuOpen} aria-controls="navigation-links" onClick={() => setIsMenuOpen(current => !current)}>
+        <button className="button menu-toggle" type="button" aria-label={isMenuOpen ? text('Zamknij menu', 'Close menu') : text('Otwórz menu', 'Open menu')} aria-expanded={isMenuOpen} aria-controls="navigation-links" onClick={() => setIsMenuOpen(current => !current)}>
           Menu {isMenuOpen ? '▴' : '▾'}
         </button>
         <div id="navigation-links" className={`navigation-links${isMenuOpen ? ' is-open' : ''}`}>

@@ -256,3 +256,11 @@ summary { min-height: 44px; padding-block: 8px; }
 @media (max-width: 480px) {
   .song-filter-controls .button { width: 100%; }
 }
+
+.contact-row .email-copy { flex: 1 1 180px; }
+@media (max-width: 480px) {
+  .project-features { padding-left: 22px; }
+  .project-features ul { padding-left: 16px; }
+  .concert-list { padding-left: 24px; }
+  .contact-row img { width: 40px; height: 40px; }
+}

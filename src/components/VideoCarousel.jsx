@@ -1,13 +1,23 @@
 import { useLanguage } from '../context/LanguageContext.jsx'
 import './MediaSelectors.css'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 export default function VideoCarousel({ videos }) {
   const { text } = useLanguage()
+  const videoRef = useRef(null)
+  const continuePlayback = useRef(false)
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [hasError, setHasError] = useState(false)
 
+  useEffect(() => {
+    if (continuePlayback.current) {
+      continuePlayback.current = false
+      videoRef.current?.play().catch(() => {})
+    }
+  }, [selectedIndex])
+
   function selectVideo(index) {
+    if (index === selectedIndex) return
     setSelectedIndex(index)
     setHasError(false)
   }
@@ -20,8 +30,13 @@ export default function VideoCarousel({ videos }) {
     <div className="recordings-layout">
       <div className="recording-player"><div className="video-carousel">
         <button className="button" type="button" aria-label={text("Poprzedni film", "Previous video")} onClick={() => selectVideo((selectedIndex - 1 + videos.length) % videos.length)}>❮</button>
-        <video key={selectedVideo.id} controls playsInline preload="metadata" aria-label={selectedVideo.title} onError={() => setHasError(true)}>
-          <source src={selectedVideo.src} type="video/mp4" />{text("\n          Twoja przeglądarka nie obsługuje odtwarzania filmów.\n        ", " Your browser does not support video playback. ")}</video>
+        <video ref={videoRef} onEnded={() => {
+          if (videos.length > 1) {
+            continuePlayback.current = true
+            selectVideo((selectedIndex + 1) % videos.length)
+          }
+        }} key={selectedVideo.id} controls playsInline preload="metadata" aria-label={selectedVideo.title} onError={() => setHasError(true)}>
+          <source src={selectedVideo.src} type="video/mp4" onError={() => setHasError(true)} />{text("\n          Twoja przeglądarka nie obsługuje odtwarzania filmów.\n        ", " Your browser does not support video playback. ")}</video>
         <button className="button" type="button" aria-label={text("Następny film", "Next video")} onClick={() => selectVideo((selectedIndex + 1) % videos.length)}>❯</button>
       </div>
       {hasError && <p role="alert">{text("Nie udało się odtworzyć filmu. ", "The video could not be played. ")}<a href={selectedVideo.src}>{text("Otwórz nagranie", "Open video")}</a>.</p>}

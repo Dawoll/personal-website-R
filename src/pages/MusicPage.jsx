@@ -52,7 +52,7 @@ export default function MusicPage() {
               </div>
             </div>
             <div className="music-search-footer">
-              <span className="music-result-count" role="status">{text('Utwory', 'Songs')}: {songCount}</span>
+              <span className="music-result-count" role="status">{text('Utwory', 'Songs')}: {songCount.toLocaleString(text('pl-PL', 'en-US'))}</span>
               <div className="music-search-actions">
                 <button className="button" type="button" disabled={!query && !artist} onClick={() => { setQuery(''); setArtist('') }}>{text('Wyczyść filtry', 'Clear filters')}</button>
                 <button className="button" type="button" aria-pressed={expandAll} onClick={() => setExpandAll(current => !current)} disabled={normalizedQuery.length > 0 || Boolean(artist)}>

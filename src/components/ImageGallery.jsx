@@ -6,7 +6,8 @@ export default function ImageGallery({ images, className = '' }) {
   const { text } = useLanguage()
   const [selectedIndex, setSelectedIndex] = useState(null)
   const dialogRef = useRef(null)
-  const isOpen = selectedIndex !== null
+  const triggerRef = useRef(null)
+  const isOpen = selectedIndex !== null && Boolean(images[selectedIndex])
   const selectedImage = isOpen ? images[selectedIndex] : null
 
   useEffect(() => {
@@ -18,6 +19,7 @@ export default function ImageGallery({ images, className = '' }) {
     return () => {
       dialog.close()
       document.body.style.overflow = previousOverflow
+      triggerRef.current?.focus({ preventScroll: true })
     }
   }, [isOpen])
 
@@ -34,7 +36,7 @@ export default function ImageGallery({ images, className = '' }) {
       <div className={`match-gallery ${className}`}>
         {images.map((image, index) => (
           <figure className="gallery-item" key={image.src}>
-            <button className="gallery-thumbnail" type="button" aria-label={`${text("Powiększ", "Enlarge")}: ${image.alt}`} onClick={() => setSelectedIndex(index)}>
+            <button className="gallery-thumbnail" type="button" aria-haspopup="dialog" aria-label={`${text("Powiększ", "Enlarge")}: ${image.alt}`} onClick={event => { triggerRef.current = event.currentTarget; setSelectedIndex(index) }}>
               <img src={image.src} alt={image.alt} loading="lazy" />
             </button>
           </figure>

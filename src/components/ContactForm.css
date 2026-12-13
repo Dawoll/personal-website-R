@@ -34,3 +34,9 @@
 .contact-form .message-field textarea { display: block; min-height: 180px; padding-bottom: 48px; }
 .message-field-hints { position: absolute; bottom: 14px; left: 13px; right: 24px; display: flex; justify-content: space-between; gap: 12px; pointer-events: none; }
 .contact-form .message-field-hints small { color: var(--muted); opacity: .8; font-size: 12px; background: var(--panel); padding: 2px 4px; border-radius: 3px; }
+
+@media (max-width: 390px) {
+  .contact-form .message-field textarea { padding-bottom: 66px; }
+  .message-field-hints { flex-wrap: wrap; gap: 2px 8px; }
+  .message-field-hints .message-count { margin-left: auto; }
+}
