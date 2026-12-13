@@ -30,3 +30,8 @@
 :root.light-theme .theme-toggle img { filter: invert(1); }
 
 :root.light-theme .player-flag { filter: none; }
+
+:root.light-theme .player-flag {
+  border: 0;
+  filter: drop-shadow(1px 0 0 #191a1e) drop-shadow(-1px 0 0 #191a1e) drop-shadow(0 1px 0 #191a1e) drop-shadow(0 -1px 0 #191a1e);
+}

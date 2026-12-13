@@ -23,9 +23,8 @@ export default function BackToTop() {
     cancelAnimationFrame(animation.current)
     const startPosition = window.scrollY
     const startTime = performance.now()
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     function scrollUp(time) {
-      const progress = reducedMotion ? 1 : Math.min((time - startTime) / 900, 1)
+      const progress = Math.min((time - startTime) / 1100, 1)
       window.scrollTo({ top: startPosition * (1 - progress) ** 3, behavior: 'instant' })
       if (progress < 1) animation.current = requestAnimationFrame(scrollUp)
       else document.querySelector('.navbar-brand')?.focus({ preventScroll: true })

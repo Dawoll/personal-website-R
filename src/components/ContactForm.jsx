@@ -88,9 +88,13 @@ export default function ContactForm() {
         </>}
 
         <label htmlFor="contact-message">Treść wiadomości</label>
+        <div className="message-field">
         <textarea id="contact-message" name="message" rows={6} minLength={10} maxLength={5000} required aria-describedby="message-help message-count" onChange={event => { event.target.setCustomValidity(''); setMessageLength(event.target.value.length) }} />
-        <small id="message-help">Wpisz od 10 do 5000 znaków.</small>
-        <small id="message-count" className="message-count">{messageLength} / 5000 znaków</small>
+        <div className="message-field-hints">
+        <small id="message-help">Min. 10 znaków</small>
+        <small id="message-count" className="message-count">{messageLength} / 5000</small>
+        </div>
+        </div>
         <div className="contact-form-actions">
           <button className="button" type="reset">Wyczyść formularz</button>
           <button className="button" type="submit">{isSending ? 'Wysyłanie…' : 'Wyślij wiadomość'}</button>

@@ -1,3 +1,4 @@
+import './MusicSearch.css'
 import { useState } from 'react'
 
 import SongList from '../components/SongList.jsx'
@@ -34,13 +35,12 @@ export default function MusicPage() {
         <h2 className="section-title">Ulubione utwory</h2>
         <div className="information">
           <p>Moja lista ulubionych utworów regularnie się zmienia, więc bardzo trudno ułożyć zdecydowany ranking. Dlatego przedstawiam po prostu listę ulubionych utworów, do których zawsze wracam:</p>
-          <div className="song-search">
-            <label htmlFor="song-query">Szukaj utworu lub zespołu</label>
-            <div className="song-search-controls">
-              <input id="song-query" type="search" value={query} onChange={event => setQuery(event.target.value)} />
-              {(query || artist) && <button className="button" type="button" onClick={() => { setQuery(''); setArtist('') }}>Wyczyść</button>}
-            </div>
-            <div className="song-filter-controls">
+          <div className="song-search music-search-panel">
+            <div className="music-search-fields">
+              <div className="music-query-field">
+                <label htmlFor="song-query">Szukaj utworu</label>
+                <input id="song-query" type="search" placeholder="Tytuł lub wykonawca…" value={query} onChange={event => setQuery(event.target.value)} />
+              </div>
               <div className="artist-filter">
                 <label htmlFor="song-artist">Wykonawca</label>
                 <select id="song-artist" value={artist} onChange={event => setArtist(event.target.value)}>
@@ -48,13 +48,23 @@ export default function MusicPage() {
                   {songGroups.map(group => <option key={group.id} value={group.id}>{group.artist}</option>)}
                 </select>
               </div>
-              <button className="button" type="button" aria-pressed={expandAll} onClick={() => setExpandAll(current => !current)} disabled={normalizedQuery.length > 0 || Boolean(artist)}>
-                {expandAll ? 'Zwiń listy utworów' : 'Rozwiń listy utworów'}
-              </button>
             </div>
-            <p role="status">Liczba utworów: {songCount}</p>
+            <div className="music-search-footer">
+              <span className="music-result-count" role="status">Utwory: {songCount}</span>
+              <div className="music-search-actions">
+                <button className="button" type="button" disabled={!query && !artist} onClick={() => { setQuery(''); setArtist('') }}>Wyczyść filtry</button>
+                <button className="button" type="button" aria-pressed={expandAll} onClick={() => setExpandAll(current => !current)} disabled={normalizedQuery.length > 0 || Boolean(artist)}>
+                  {expandAll ? 'Zwiń listy' : 'Rozwiń listy'}
+                </button>
+              </div>
+            </div>
           </div>
           <SongList groups={visibleGroups} expandAll={expandAll || normalizedQuery.length > 0 || Boolean(artist)} />
+        </div>
+      </section>
+      <section aria-labelledby="concerts-title">
+        <h2 className="section-title" id="concerts-title">Ulubione koncerty</h2>
+        <div className="information">
           <p>Bardzo często zamiast studyjnych wersji piosenek słucham nagrań koncertowych. Szczególnie polecam te występy:</p>
           <ul className="concert-list">
             {concerts.map(concert => (

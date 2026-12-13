@@ -6,7 +6,7 @@ export default function SongList({ groups, expandAll }) {
       {groups.map(group => (
         <li key={group.id}>
           {group.songs.length === 1 ? (
-            <><strong>{group.artist}</strong> — {group.songs[0]}</>
+            <><strong>{group.artist}</strong>{' \u002D '}{group.songs[0]}</>
           ) : (
             <details key={`${group.id}-${expandAll}`} open={expandAll}>
               <summary>{group.artist}</summary>
