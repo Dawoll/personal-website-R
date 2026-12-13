@@ -1,3 +1,4 @@
+import { useLanguage } from '../context/LanguageContext.jsx'
 import { useEffect, useState } from 'react'
 import sunIcon from '../assets/icons/sun_static_white_icon.png'
 import moonIcon from '../assets/icons/moon_static_white_icon.png'
@@ -14,6 +15,7 @@ function loadTheme() {
 }
 
 export default function ThemeToggle() {
+  const { text } = useLanguage()
   const [isLight, setIsLight] = useState(loadTheme)
   const [animationVersion, setAnimationVersion] = useState(0)
 
@@ -29,7 +31,7 @@ export default function ThemeToggle() {
   const icon = animationVersion > 0
     ? `${isLight ? sunToMoon : moonToSun}?v=${animationVersion}`
     : isLight ? moonIcon : sunIcon
-  const label = isLight ? 'Włącz ciemny motyw' : 'Włącz jasny motyw'
+  const label = isLight ? text('Włącz ciemny motyw', 'Switch to dark theme') : text('Włącz jasny motyw', 'Switch to light theme')
 
   return (
     <div className="theme-controls">

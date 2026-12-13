@@ -1,3 +1,4 @@
+import { LanguageProvider } from './context/LanguageContext.jsx'
 import PageNavigation from './components/PageNavigation.jsx'
 import BackToTop from './components/BackToTop.jsx'
 import { HashRouter, Routes, Route, Link } from 'react-router'
@@ -11,7 +12,7 @@ import './styles.css'
 
 export default function App() {
   return (
-    <HashRouter>
+    <LanguageProvider><HashRouter>
       <PageNavigation />
       <Header nickname="D4WOL" />
       <main className="page" id="main-content" tabIndex={-1}>
@@ -25,6 +26,6 @@ export default function App() {
         <BackToTop />
       </main>
       <Footer name="Dawid Głowacki" />
-    </HashRouter>
+    </HashRouter></LanguageProvider>
   )
 }

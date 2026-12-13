@@ -1,3 +1,5 @@
+import LanguageToggle from './LanguageToggle.jsx'
+import { useLanguage } from '../context/LanguageContext.jsx'
 import useAnimatedIcon from '../hooks/useAnimatedIcon.js'
 import githubAnimation from '../assets/icons/github_white_icon.gif'
 import ThemeToggle from './ThemeToggle.jsx'
@@ -7,6 +9,7 @@ import './Navigation.css'
 import githubIcon from '../assets/icons/github_white_icon.svg'
 
 export default function Header({ nickname }) {
+  const { text } = useLanguage()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const github = useAnimatedIcon(githubIcon, githubAnimation)
 
@@ -16,7 +19,7 @@ export default function Header({ nickname }) {
 
   return (
     <header>
-      <nav className="navbar" aria-label="Nawigacja" onKeyDown={event => {
+      <nav className="navbar" aria-label={text('Nawigacja', 'Navigation')} onKeyDown={event => {
         if (event.key === 'Escape' && isMenuOpen) {
           closeMenu()
           event.currentTarget.querySelector('.menu-toggle').focus()
@@ -27,15 +30,15 @@ export default function Header({ nickname }) {
           Menu {isMenuOpen ? '▴' : '▾'}
         </button>
         <div id="navigation-links" className={`navigation-links${isMenuOpen ? ' is-open' : ''}`}>
-          <NavLink to="/" end onClick={closeMenu}>Start</NavLink>
+          <NavLink to="/" end onClick={closeMenu}>{text('Start', 'Home')}</NavLink>
           <NavLink to="/counter-strike" onClick={closeMenu}>Counter-Strike</NavLink>
-          <NavLink to="/music" onClick={closeMenu}>Muzyka</NavLink>
-          <NavLink to="/my-game" onClick={closeMenu}>Moja gra</NavLink>
+          <NavLink to="/music" onClick={closeMenu}>{text('Muzyka', 'Music')}</NavLink>
+          <NavLink to="/my-game" onClick={closeMenu}>{text('Moja gra', 'My game')}</NavLink>
         </div>
         <div className="navbar-tools"><a {...github.handlers} className="navbar-github" href="https://github.com/Dawoll" target="_blank" rel="noopener noreferrer">
           GitHub
           <img src={github.src} alt="" width="28" height="28" />
-        </a><ThemeToggle /></div>
+        </a><ThemeToggle /><LanguageToggle /></div>
       </nav>
     </header>
   )

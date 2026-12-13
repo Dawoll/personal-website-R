@@ -1,8 +1,10 @@
+import { useLanguage } from '../context/LanguageContext.jsx'
 import { useEffect, useRef } from 'react'
 import { Link, useLocation } from 'react-router'
 import './BackToTop.css'
 
 export default function BackToTop() {
+  const { text } = useLanguage()
   const { pathname } = useLocation()
   const animation = useRef(null)
 
@@ -33,12 +35,12 @@ export default function BackToTop() {
   }
 
   return (
-    <nav className="page-actions" aria-label="Nawigacja na dole strony">
-      <button className="button" type="button" onClick={scrollToTop}>↑ Powrót na górę</button>
+    <nav className="page-actions" aria-label={text('Nawigacja na dole strony', 'Page navigation')}>
+      <button className="button" type="button" onClick={scrollToTop}>{text('↑ Powrót na górę', '↑ Back to top')}</button>
       <Link className="button" to="/" onClick={() => {
         cancelAnimationFrame(animation.current)
         window.scrollTo({ top: 0, behavior: 'instant' })
-      }}>⌂ Strona główna</Link>
+      }}>{text('Strona główna', 'Home')}</Link>
     </nav>
   )
 }

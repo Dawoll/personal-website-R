@@ -14,3 +14,8 @@
 .navbar-tools .theme-controls { margin: 0; }
 .navbar-tools .button { font-size: 14px; white-space: nowrap; }
 @media (max-width: 700px) { .navbar-tools { margin-left: 0; flex-wrap: wrap; } }
+
+.language-switch { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #8886; border-radius: 8px; }
+.navbar-tools .language-switch .button { min-width: 36px; min-height: 36px; padding: 4px 6px; border: 0; font-size: 13px; }
+:root .language-switch .button[aria-pressed='true'] { background: #38393f; color: var(--text); font-weight: 750; }
+:root.light-theme .language-switch .button[aria-pressed='true'] { background: #e5e5e5; color: #191a1e; }
