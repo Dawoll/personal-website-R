@@ -19,7 +19,7 @@ Nagrania z Counter-Strike i zrzuty meczów są moimi własnymi materiałami. Nie
 
 Grafika postaci i animacje są moją pracą, utworzoną w Aseprite i wyeksportowaną jako przezroczyste GIF-y. Zdjęcia pomieszczeń przedstawiają mój własny projekt gry.
 
-Ikony, zdjęcia, tła i czcionki z poprzedniego projektu są wykorzystywane w `src/assets`. Flagi języków mają warianty obrysu do jasnego i ciemnego motywu. Nazwy gier, drużyn i znaki serwisów należą do ich właścicieli; strona nie deklaruje powiązania z tymi podmiotami.
+Ikony, zdjęcia, tła i czcionki z poprzedniego projektu są wykorzystywane w `src/assets`. Flagi języków mają warianty obrysu do jasnego i ciemnego motywu.
 
 ## 🌐 Usługi zewnętrzne
 
@@ -31,6 +31,4 @@ Ikony, zdjęcia, tła i czcionki z poprzedniego projektu są wykorzystywane w `s
 ## 👤 Autor
 
 **Dawid Głowacki**<br>
-Numer albumu: **103381**, specjalizacja **Techniki Informacyjne**<br>
-Rok **III**, semestr **5**, grupa **TI 5.9**<br>
-Kierunek **Informatyka**, **Politechnika Lubelska**
+Student **Politechniki Lubelskiej**, **III** rok, semestr **5**.

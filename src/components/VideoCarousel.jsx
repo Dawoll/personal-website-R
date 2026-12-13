@@ -53,7 +53,7 @@ export default function VideoCarousel({ videos }) {
         event.currentTarget.querySelectorAll('button')[nextIndex].focus()
       }}>
         {videos.map((video, index) => (
-          <button key={video.id} className="button" type="button" aria-label={video.title} aria-pressed={index === selectedIndex} onClick={() => selectVideo(index)}>#{index + 1} {video.title}</button>
+          <button key={video.id} className="button" type="button" aria-label={`#${index + 1} ${video.title}`} title={video.title} aria-pressed={index === selectedIndex} onClick={() => selectVideo(index)}><span className="clip-label">#{index + 1}<span className="clip-title"> {video.title}</span></span></button>
         ))}
       </div>
     </div>

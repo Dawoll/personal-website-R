@@ -20,14 +20,27 @@
   justify-content: center;
   white-space: nowrap;
 }
+
+.burger-icon { display: flex; flex-direction: column; gap: 5px; width: 22px; }
+.burger-icon span { display: block; width: 22px; height: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.menu-toggle[aria-expanded='true'] .burger-icon span:first-child { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded='true'] .burger-icon span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded='true'] .burger-icon span:last-child { transform: translateY(-7px) rotate(-45deg); }
 @media (max-width: 800px) {
-  .navbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
-  .navbar .menu-toggle { display: inline-flex; grid-column: 2; grid-row: 1; margin: 0; }
-  .navbar-brand { grid-column: 1; grid-row: 1; justify-self: start; }
-  .navbar-tools { grid-column: 1 / -1; grid-row: 2; justify-self: end; margin: 0; gap: 12px; }
+  header .navbar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+  .navbar .menu-toggle { display: inline-flex; grid-column: 3; grid-row: 1; width: 44px; height: 44px; padding: 10px; margin: 0; justify-content: center; }
+  .navbar .navbar-brand { grid-column: 1; grid-row: 1; justify-self: start; }
+  .navbar .navbar-tools { grid-column: 2; grid-row: 1; justify-self: end; margin: 0; gap: 8px; }
   .navbar .navbar-github { margin-left: 0; }
-  .navigation-links { display: none; grid-column: 1 / -1; grid-row: 3; gap: 4px; }
-  .navigation-links.is-open { display: flex; flex-direction: column; }
-  .navigation-links a { padding: 8px 12px; border-radius: 6px; }
+  .navbar .navigation-links { display: none; grid-column: 1 / -1; grid-row: 2; gap: 4px; }
+  .navbar .navigation-links.is-open { display: flex; flex-direction: column; }
+  .navbar .navigation-links a { width: 100%; justify-content: center; text-align: center; padding: 8px 12px; border-radius: 6px; }
   .navigation-links a:hover { background: #ffffff1a; }
+}
+@media (max-width: 480px) {
+  .navbar .navbar-github-label { display: none; }
+}
+@media (max-width: 360px) {
+  .navbar .navbar-tools { grid-column: 1 / -1; grid-row: 2; }
+  .navbar .navigation-links { grid-row: 3; }
 }

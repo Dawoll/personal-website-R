@@ -19,7 +19,7 @@ I recorded the Counter-Strike videos and took the match screenshots myself. Some
 
 I made the character graphics and animations in Aseprite and saved them as GIFs with transparent backgrounds. The room screenshots show my own game project.
 
-The icons, photos, backgrounds and fonts from the previous project are used again in `src/assets`. The language flags have versions with light and dark outlines. Game names, team names and service logos belong to their owners. This website does not claim to be connected with those owners.
+The icons, photos, backgrounds and fonts from the previous project are used again in `src/assets`. The language flags have versions with light and dark outlines.
 
 ## 🌐 External services
 

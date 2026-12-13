@@ -39,3 +39,7 @@
 .song-groups details summary { width: fit-content; max-width: 100%; margin-inline: auto; }
 .information .song-groups details ul { list-style: none; padding: 0; margin: 8px 0 16px; }
 .song-groups details ul li { padding: 4px 0; }
+
+@media (max-width: 480px) {
+  .information .song-groups { font-size: 14px; line-height: 1.55; padding-inline: 8px; }
+}
